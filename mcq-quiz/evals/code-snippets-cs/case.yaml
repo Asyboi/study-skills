@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: code-snippets-cs
+expected_outcome: |
+  An interactive quiz page on C pointers and memory layout where several questions show C code snippets as formatted code blocks, each with one defensible correct answer and an explanation.

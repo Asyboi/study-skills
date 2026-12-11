@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quiz-from-notes
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An interactive quiz page of about 10 multiple-choice questions drawn from the cellular respiration notes, grouped into sections, with a correct answer and explanation for every question.

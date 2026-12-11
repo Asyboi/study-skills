@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__QUIZ_TITLE__</title>
+<meta name="claude:search" content="__QUIZ_SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light;
+  --bg:#FAF9F5;--panel:#F3F1EA;--ink:#141413;--body:#3D3D3A;--muted:#73726C;--line:#E3E0D6;--ring:#A8A69D;
+  --hover:#EEEBE2;--current:#E8E5DA;--field:#FFFFFF;--field-line:#DAD7CC;--ph:#8F8D85;
+  --blue:#1865F2;--link:#1865F2;--on-blue:#FFFFFF;
+  --ok:#1F9D55;--ok-ink:#1A8A4A;--ok-tint:#E6F4EB;--bad:#E0473C;--bad-ink:#C93A30;--bad-tint:#FCEAE8;
+  --shadow:0 2px 10px rgba(20,20,19,.05);--float:0 4px 16px rgba(20,20,19,.08);--overlay:0 8px 40px rgba(20,20,19,.18)}
+:root[data-mode=dark]{color-scheme:dark;
+  --bg:#262624;--panel:#1F1E1D;--ink:#FAF9F5;--body:#C2C0B6;--muted:#9C9A92;--line:#3A3935;--ring:#6B6A65;
+  --hover:#2F2E2B;--current:#34332F;--field:#30302E;--field-line:#45443F;--ph:#8A8880;
+  --blue:#3B7BFF;--link:#7AAAFF;--on-blue:#FFFFFF;
+  --ok:#27A862;--ok-ink:#5CD18E;--ok-tint:#1C3324;--bad:#E5564B;--bad-ink:#FF8A80;--bad-tint:#3D2220;
+  --shadow:0 2px 10px rgba(0,0,0,.25);--float:0 4px 16px rgba(0,0,0,.35);--overlay:0 8px 40px rgba(0,0,0,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block;flex:none}
+p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--hover);padding:1px 5px;border-radius:4px}
+pre{background:var(--hover);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 12px}
+pre code{background:none;padding:0;font-size:inherit}
+.md p{margin:0 0 12px}.md p:last-child,.md ul:last-child,.md ol:last-child,.md pre:last-child{margin-bottom:0}
+.md ul,.md ol{margin:0 0 12px;padding-left:22px}.md li{margin:2px 0}.md .md-h{font-weight:700}
+.nw{white-space:nowrap}
+.katex{font-size:1.06em}.katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+
+.app{display:flex;height:100vh;height:100dvh}
+
+/* Sidebar */
+.side{flex:none;width:280px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;z-index:40}
+.side.rail{width:56px;align-items:center;padding-top:16px;gap:6px}
+.side-head{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 0 20px;border-bottom:1px solid var(--line)}
+.side-title{font-weight:700;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-sub{font-size:13px;color:var(--muted)}
+.side-body{flex:1;overflow-y:auto;padding:14px 12px 24px}
+.sec-head{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:8px;border-radius:8px;text-align:left;font-size:14px;font-weight:700}
+.sec-head:hover,.row:hover{background:var(--hover)}
+.chev{color:var(--muted);transition:transform .15s}
+.sec-head[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.sec-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-n{font-weight:400;font-size:13px;color:var(--muted);flex:none}
+.rows{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:7px 8px 7px 30px;border-radius:8px;text-align:left;font-size:14px;color:var(--body)}
+.row.cur{background:var(--current);color:var(--ink);font-weight:700}
+.row-t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sec{flex:none;max-width:42%;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.row .flag-mini{color:var(--blue)}
+.st{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.st-none{border:1.5px solid var(--ring)}
+.st-ok{background:var(--ok)}.st-bad{background:var(--bad)}
+.flagsec{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-size:12px;font-weight:700;line-height:20px;text-align:center;flex:none}
+.side-empty{margin:2px 8px 8px 30px;font-size:13px;color:var(--muted);line-height:1.45}
+.side-foot{margin-top:10px;padding:10px 8px 0;border-top:1px solid var(--line)}
+.icon-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;color:var(--muted);position:relative}
+.icon-btn:hover{background:var(--hover);color:var(--ink)}
+.icon-btn.outlined{width:34px;height:34px;border:1px solid var(--line)}
+.rail .icon-btn.on{background:var(--current);color:var(--ink)}
+.rail .badge{position:absolute;top:1px;right:1px;min-width:15px;height:15px;line-height:15px;font-size:9px;padding:0 4px}
+
+/* Quiz */
+.quiz{flex:1;overflow-y:auto;position:relative}
+.q-inner{max-width:880px;margin:0 auto;padding:40px 56px 120px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.crumb{font-size:14px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:16px;flex:none}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}.count b{color:var(--ink)}
+.context{font-size:18px;line-height:1.55;margin-bottom:24px}
+.prompt{font-size:18px;line-height:1.55;font-weight:700;margin-bottom:24px}
+.prompt code{font-weight:400}
+.choose{font-size:16px;font-weight:700;margin-bottom:20px}
+.opts{border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:20px;padding:22px 20px;border-bottom:1px solid var(--line);cursor:pointer;outline:none;transition:background .12s}
+.opt:hover{background:var(--hover)}
+.opt:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+.key{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ring);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);transition:background .12s,border-color .12s}
+.multi .key{border-radius:7px}
+.opt-text{flex:1;min-width:0;font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+.tag{flex:none;font-size:14px;font-weight:700;text-align:right}
+.opt.sel .key{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.opt[aria-disabled=true]{cursor:default}
+.opt.ok,.opt.ok:hover{background:var(--ok-tint)}
+.opt.ok .key{background:var(--ok);border-color:var(--ok);color:#fff}.opt.ok .tag{color:var(--ok-ink)}
+.opt.bad,.opt.bad:hover{background:var(--bad-tint)}
+.opt.bad .key{background:var(--bad);border-color:var(--bad);color:#fff}.opt.bad .tag{color:var(--bad-ink)}
+.opt.dim:hover{background:none}
+.opt.dim .key{opacity:.55}.opt.dim .opt-text{color:var(--muted)}
+.opt-text pre{font-size:14px;margin:4px 0}
+.expl{padding-top:28px}
+.expl-h{font-size:18px;font-weight:700;margin-bottom:8px}
+.expl-b{font-size:17px;line-height:1.6;color:var(--body)}
+.foot{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-top:32px}
+.sp{flex:1}
+.primary{min-height:48px;padding:0 28px;border-radius:6px;background:var(--blue);color:var(--on-blue);font-weight:700}
+.primary:disabled{opacity:.4;cursor:default}
+.link{color:var(--link);font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px}
+.link:hover{text-decoration:underline}
+.score{font-size:15px;color:var(--muted)}.score b{color:var(--ink)}
+
+/* Results */
+.res-h{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.res-sub{font-size:17px;color:var(--muted);margin-bottom:36px}
+.res-sub b{color:var(--ink)}
+.res-label{font-size:16px;font-weight:700;margin-bottom:12px}
+.bars{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.bar-row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 52px;gap:16px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.bar-n{text-align:right;color:var(--muted)}
+.miss{border-top:1px solid var(--line);margin-bottom:36px}
+.miss button{display:flex;align-items:center;gap:14px;width:100%;padding:16px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:16px}
+.miss button:hover{background:var(--hover)}
+.miss .m-t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.miss .m-s{font-size:13px;color:var(--muted);flex:none}
+
+/* Chat */
+.chat{flex:none;width:380px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:40}
+.chat-head{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;border-bottom:1px solid var(--line)}
+.chat-title{font-weight:700;font-size:16px}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+.chat-empty{font-size:14px;color:var(--muted);line-height:1.5}
+.msg-u{align-self:flex-end;max-width:85%;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.msg-u .bubble{background:var(--blue);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-u .imgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.msg-u .imgs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.msg-c .who{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.msg-c .body{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.msg-c .body p{margin:0 0 10px}
+.thinking{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.note.err{color:var(--bad-ink)}
+.composer{flex:none;padding:12px 16px 16px}
+.field{background:var(--field);border:1px solid var(--field-line);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px 16px;display:flex;flex-direction:column;gap:10px}
+.field:focus-within{border-color:var(--ring)}
+.field textarea{width:100%;border:0;outline:0;resize:none;background:none;color:var(--ink);font:16px/1.45 Lato,"Helvetica Neue",Arial,sans-serif;padding:2px 6px 0 0;max-height:160px}
+.field textarea::placeholder{color:var(--ph)}
+.field textarea:focus-visible{outline:none}
+.field-row{display:flex;align-items:center;gap:8px}
+.add{width:32px;height:32px;border:1px solid var(--line);border-radius:8px}
+.send{width:32px;height:32px;flex:none;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.send:disabled{opacity:.4;cursor:default}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
+.chat.drop .field{border-color:var(--blue)}
+.fab{position:fixed;right:24px;bottom:24px;display:none;align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;background:var(--field);border:1px solid var(--field-line);box-shadow:var(--float);font-weight:700;font-size:15px;z-index:30}
+.fab svg{color:var(--blue)}
+body:not(.chat-open) .chat{display:none}
+body:not(.chat-open) .fab{display:flex}
+body.no-chat .chat,body.no-chat .fab{display:none!important}
+.scrim{display:none;position:fixed;inset:0;background:rgba(20,20,19,.3);z-index:35}
+
+@media (max-width:1199px){
+  .chat{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);box-shadow:var(--overlay)}
+  body.chat-open:not(.no-chat) .scrim{display:block}
+}
+@media (max-width:899px){
+  .side:not(.rail){position:fixed;left:0;top:0;bottom:0;width:min(300px,88%);box-shadow:var(--overlay)}
+  body.side-open .scrim{display:block}
+  .side.rail{width:52px}
+  .q-inner{padding:24px 20px 120px}
+  .opt{gap:14px;padding:18px 12px}
+  .opt-text,.context,.prompt{font-size:17px}
+  .tag{font-size:13px;max-width:30%}
+  .bar-row{grid-template-columns:minmax(0,110px) minmax(0,1fr) 44px;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Questions"></aside>
+  <main class="quiz" id="quiz"></main>
+  <aside class="chat" id="chat" aria-label="Ask Claude">
+    <div class="chat-head">
+      <span class="chat-title">Ask Claude</span>
+      <button class="icon-btn" data-act="chat" aria-label="Collapse chat" title="Collapse chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M11 3v12"/></svg></button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <p class="chat-empty" id="chatEmpty">Ask anything about this quiz: why an answer is right or wrong, another way to think about it, or a new practice problem. Claude can see the question you're on.</p>
+    </div>
+    <form class="composer" id="composer">
+      <div class="field">
+        <div class="thumbs" id="thumbs" hidden></div>
+        <textarea id="ta" rows="1" placeholder="Ask about this question…" aria-label="Message Claude"></textarea>
+        <div class="field-row">
+          <button type="button" class="icon-btn add" id="addBtn" hidden aria-label="Attach an image" title="Attach an image"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.5v9M2.5 7h9"/></svg></button>
+          <input type="file" id="file" multiple hidden>
+          <span class="sp"></span>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send"></button>
+        </div>
+      </div>
+    </form>
+  </aside>
+  <button class="fab" id="fab" data-act="chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 4.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8L4.8 15v-2.5H5a2 2 0 0 1-2-2z"/></svg>Ask Claude</button>
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<script type="application/json" id="quiz-data">__QUIZ_DATA__</script>
+<script>
+{
+/* ---------- data ---------- */
+const RAW = JSON.parse(document.getElementById('quiz-data').textContent);
+const LET = 'ABCDEFGH';
+const toIdx = v => typeof v === 'string' && /^[A-Ha-h]$/.test(v.trim()) ? LET.indexOf(v.trim().toUpperCase()) : Number(v);
+const SECS = (RAW.sections && RAW.sections.length ? RAW.sections : [{ title: RAW.title || 'Questions', questions: RAW.questions || [] }])
+  .map(s => ({ title: String(s.title || 'Questions'), questions: s.questions || [] }));
+const QS = [];
+SECS.forEach((s, si) => s.questions.forEach(q => {
+  const ans = (Array.isArray(q.answer) ? q.answer : [q.answer]).map(toIdx).filter(n => Number.isInteger(n)).sort((a, b) => a - b);
+  QS.push({ ...q, si, n: QS.length + 1, ans, choices: (q.choices || []).map(String) });
+}));
+const TITLE = String(RAW.title || 'Practice quiz');
+
+/* ---------- state ---------- */
+const KEY = 'mcq:' + (() => { let h = 0; const s = TITLE + '|' + QS.map(q => q.prompt).join('|'); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); })();
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const saved = store.get(KEY) || {};
+const S = {
+  cur: Math.min(Math.max(0, saved.cur | 0), Math.max(0, QS.length - 1)),
+  ans: saved.ans && typeof saved.ans === 'object' ? saved.ans : {},
+  flags: new Set(Array.isArray(saved.flags) ? saved.flags : []),
+  open: {},
+  flagOpen: true,
+  view: 'quiz',
+  side: innerWidth >= 900,
+  chat: innerWidth >= 1200,
+  mode: null,
+  modeChosen: false
+};
+const save = () => store.set(KEY, { cur: S.cur, ans: S.ans, flags: [...S.flags] });
+if (QS[S.cur]) S.open[QS[S.cur].si] = true;
+
+const root = document.documentElement;
+const savedMode = store.get('mcq:mode');
+function viewerMode() {
+  const t = root.getAttribute('data-theme');
+  if (t === 'dark' || t === 'light') return t;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyMode(m) { S.mode = m; root.setAttribute('data-mode', m); }
+if (savedMode === 'dark' || savedMode === 'light') { S.modeChosen = true; applyMode(savedMode); } else applyMode(viewerMode());
+new MutationObserver(() => { if (!S.modeChosen) { applyMode(viewerMode()); renderQuiz(false); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!S.modeChosen) { applyMode(viewerMode()); renderQuiz(false); } });
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const sideEl = $('side'), quizEl = $('quiz'), msgsEl = $('msgs'), ta = $('ta'), sendBtn = $('sendBtn'), addBtn = $('addBtn'), fileIn = $('file'), thumbsEl = $('thumbs'), chatEl = $('chat');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = {
+  moon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.5 9.6A5.8 5.8 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1z"/></svg>',
+  sun: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>',
+  panelL: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M7 3v12"/></svg>',
+  chev: '<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5 7 9l3.5-3.5"/></svg>',
+  list: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.5 5H15M6.5 9H15M6.5 13H15"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="9" r=".9" fill="currentColor"/><circle cx="3.5" cy="13" r=".9" fill="currentColor"/></svg>',
+  flag: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 14V2.5h8.5l-2 3 2 3H4"/></svg>',
+  flagOn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 14V2.5h8.5l-2 3 2 3H4"/></svg>',
+  flagMini: '<svg class="flag-mini" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3.5 12V2.5h7L8.8 5l1.7 2.5h-7"/></svg>',
+  check: '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.2 4.3 7l3.3-3.6"/></svg>',
+  x: '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m3.2 3.2 3.6 3.6m0-3.6L3.2 6.8"/></svg>',
+  up: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5v-9M3 6.5l4-4 4 4"/></svg>',
+  stop: '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor"/></svg>',
+  close: '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 2.5 5 5m0-5-5 5"/></svg>'
+};
+
+/* Small, safe Markdown: everything is escaped first; math is left as text for KaTeX. */
+function mdInline(src) {
+  const keep = [];
+  const put = h => '\u0000' + (keep.push(h) - 1) + '\u0000';
+  let s = String(src ?? '');
+  s = s.replace(/`([^`\n]+)`/g, (m, c) => put('<code>' + esc(c) + '</code>'));
+  s = s.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]/g, m => put(esc(m)));
+  // Inline math keeps its trailing punctuation on the same line ("$\mathbb{R}^3$," never breaks before the comma).
+  s = s.replace(/(\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?\$)([.,;:!?)\]]*)/g, (m, mth, p) => put(p ? '<span class="nw">' + esc(mth) + esc(p) + '</span>' : esc(mth)));
+  s = esc(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[i]);
+}
+// A choice is usually one line; one with a code block or line breaks gets the block renderer.
+function optText(c) {
+  const t = String(c ?? '');
+  return /```|\n/.test(t) ? `<div class="opt-text md">${md(t)}</div>` : `<span class="opt-text">${mdInline(t)}</span>`;
+}
+const LIST_RE = /^\s*([-*+]|\d+[.)])\s+/;
+function md(src) {
+  const out = [], lines = String(src ?? '').replace(/\r/g, '').split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*```/.test(l)) {
+      const buf = []; i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    if (l.trim() === '$$') {
+      const buf = [l]; i++;
+      while (i < lines.length) { const t = lines[i++]; buf.push(t); if (/\$\$\s*$/.test(t)) break; }
+      out.push('<p>' + esc(buf.join('\n')) + '</p>');
+      continue;
+    }
+    const h = l.match(/^#{1,4}\s+(.*)/);
+    if (h) { out.push('<p class="md-h">' + mdInline(h[1]) + '</p>'); i++; continue; }
+    if (LIST_RE.test(l)) {
+      const ordered = /^\s*\d/.test(l), items = [];
+      while (i < lines.length && LIST_RE.test(lines[i])) {
+        let t = lines[i++].replace(LIST_RE, '');
+        while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !LIST_RE.test(lines[i])) t += ' ' + lines[i++].trim();
+        items.push('<li>' + mdInline(t) + '</li>');
+      }
+      out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+      continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^\s*```/.test(lines[i]) && !LIST_RE.test(lines[i]) && !/^#{1,4}\s/.test(lines[i]) && lines[i].trim() !== '$$') buf.push(lines[i++]);
+    out.push('<p>' + mdInline(buf.join('\n')).replace(/\n/g, '<br>') + '</p>');
+  }
+  return out.join('');
+}
+function math(el) {
+  if (!el || !window.renderMathInElement) return;
+  try {
+    window.renderMathInElement(el, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false }],
+      throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  } catch (e) {}
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+const KX = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/';
+loadScript(KX + 'katex.min.js').then(() => loadScript(KX + 'contrib/auto-render.min.js')).then(() => { math(quizEl); math(msgsEl); }).catch(() => {});
+
+/* ---------- scoring ---------- */
+const sameSet = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const status = i => { const a = S.ans[i]; return !a || !a.checked ? 'none' : a.correct ? 'ok' : 'bad'; };
+const tally = list => list.reduce((t, i) => { const s = status(i); t[s]++; return t; }, { ok: 0, bad: 0, none: 0 });
+const allIdx = QS.map((q, i) => i);
+const topic = q => q.topic ? String(q.topic) : String(q.prompt || '').replace(/[`*$\\]/g, '').replace(/\s+/g, ' ').slice(0, 60);
+
+/* ---------- sidebar ---------- */
+function rowHtml(i, inFlagged) {
+  const q = QS[i], st = status(i), cur = S.view === 'quiz' && i === S.cur;
+  const icon = inFlagged ? I.flagMini : `<span class="st st-${st}">${st === 'ok' ? I.check : st === 'bad' ? I.x : ''}</span>`;
+  const right = inFlagged ? `<span class="row-sec">${esc(SECS[q.si].title)}</span>` : (S.flags.has(i) ? I.flagMini : '');
+  return `<button class="row${cur ? ' cur' : ''}" data-q="${i}"${cur ? ' aria-current="true"' : ''}>${icon}<span class="row-t">${q.n}. ${esc(topic(q))}</span>${right}</button>`;
+}
+function renderSide() {
+  document.body.classList.toggle('side-open', S.side);
+  const flagged = allIdx.filter(i => S.flags.has(i));
+  if (!S.side) {
+    sideEl.className = 'side rail';
+    sideEl.innerHTML =
+      `<button class="icon-btn" data-act="side" aria-label="Expand sidebar" title="Expand sidebar">${I.panelL}</button>` +
+      `<button class="icon-btn on" data-act="side" aria-label="Show questions" title="Questions">${I.list}</button>` +
+      `<button class="icon-btn" data-act="side-flag" aria-label="Show flagged questions" title="Flagged for review">${I.flag}${flagged.length ? `<span class="badge">${flagged.length}</span>` : ''}</button>`;
+    return;
+  }
+  sideEl.className = 'side';
+  const t = tally(allIdx);
+  const secs = SECS.map((s, si) => {
+    const idx = allIdx.filter(i => QS[i].si === si), st = tally(idx), open = !!S.open[si];
+    return `<div class="sec"><button class="sec-head" data-sec="${si}" aria-expanded="${open}">${I.chev}<span class="sec-name">${esc(s.title)}</span><span class="sec-n">${st.ok}/${idx.length}</span></button>` +
+      (open ? `<div class="rows">${idx.map(i => rowHtml(i, false)).join('')}</div>` : '') + '</div>';
+  }).join('');
+  const fl = `<div class="sec flagsec" id="flagSec"><button class="sec-head" data-sec="flag" aria-expanded="${S.flagOpen}">${I.chev}<span class="sec-name">Flagged for review</span>${flagged.length ? `<span class="badge">${flagged.length}</span>` : ''}</button>` +
+    (S.flagOpen ? (flagged.length ? `<div class="rows">${flagged.map(i => rowHtml(i, true)).join('')}</div>` : '<p class="side-empty">Nothing flagged yet. Use “Flag for review” on any question to save it here.</p>') : '') + '</div>';
+  const scrollTop = sideEl.querySelector('.side-body')?.scrollTop || 0;
+  sideEl.innerHTML =
+    `<div class="side-head"><div style="min-width:0"><p class="side-title" title="${esc(TITLE)}">${esc(TITLE)}</p><p class="side-sub">${t.ok} of ${QS.length} correct</p></div>` +
+    `<button class="icon-btn" data-act="side" aria-label="Collapse sidebar" title="Collapse sidebar">${I.panelL}</button></div>` +
+    `<nav class="side-body">${secs}${fl}<div class="side-foot"><button class="link" data-act="results">See results</button></div></nav>`;
+  sideEl.querySelector('.side-body').scrollTop = scrollTop;
+}
+
+/* ---------- quiz ---------- */
+function optHtml(q, a, i, multi) {
+  const picked = a.sel.includes(i), right = q.ans.includes(i);
+  let cls = 'opt' + (multi ? ' multi' : ''), tag = '';
+  if (a.checked) {
+    if (right) { cls += ' ok'; tag = picked ? 'Correct' : 'Correct answer'; }
+    else if (picked) { cls += ' bad'; tag = 'Your answer'; }
+    else cls += ' dim';
+  } else if (picked) cls += ' sel';
+  return `<div class="${cls}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${picked}" tabindex="${a.checked ? -1 : 0}" data-i="${i}"${a.checked ? ' aria-disabled="true"' : ''}>` +
+    `<span class="key">${LET[i]}</span>${optText(q.choices[i])}${tag ? `<span class="tag">${tag}</span>` : ''}</div>`;
+}
+function topbar(label) {
+  return `<div class="topbar"><span class="crumb">${esc(label)}</span><div class="top-right">` +
+    (S.view === 'quiz' ? `<span class="count">Question <b>${S.cur + 1}</b> of ${QS.length}</span>` : '') +
+    `<button class="icon-btn outlined" data-act="mode" aria-label="Switch to ${S.mode === 'dark' ? 'light' : 'dark'} mode" title="Switch to ${S.mode === 'dark' ? 'light' : 'dark'} mode">${S.mode === 'dark' ? I.sun : I.moon}</button></div></div>`;
+}
+function renderQuiz(scroll) {
+  const focusI = document.activeElement?.closest?.('.opt')?.dataset.i;
+  if (S.view === 'results') renderResults();
+  else if (!QS.length) quizEl.innerHTML = `<div class="q-inner">${topbar(TITLE)}<p class="prompt">This quiz has no questions yet.</p></div>`;
+  else {
+    const q = QS[S.cur], a = S.ans[S.cur] || { sel: [], checked: false }, multi = q.ans.length > 1, flagged = S.flags.has(S.cur);
+    const t = tally(allIdx), answered = t.ok + t.bad, last = S.cur === QS.length - 1;
+    const flagBtn = `<button class="link" data-act="flag" aria-pressed="${flagged}">${flagged ? I.flagOn + 'Flagged' : I.flag + 'Flag for review'}</button>`;
+    const expl = a.checked ? `<div class="expl"><p class="expl-h">${a.correct ? 'Correct! Here’s why:' : 'Not quite. Here’s the idea:'}</p>` +
+      `<div class="expl-b md">${q.explanation ? md(q.explanation) : `<p>The correct answer is ${q.ans.map(n => LET[n]).join(' and ')}.</p>`}</div></div>` : '';
+    const foot = a.checked
+      ? `<span class="score"><b>${t.ok}</b> of ${answered} correct so far</span><span class="sp"></span>${flagBtn}<button class="primary" data-act="next">${last ? 'See results' : 'Next question'}</button>`
+      : `${flagBtn}<span class="sp"></span><button class="link" data-act="skip">Skip</button><button class="primary" data-act="check"${a.sel.length ? '' : ' disabled'}>Check</button>`;
+    quizEl.innerHTML = `<div class="q-inner">${topbar(SECS[q.si].title)}` +
+      (q.context ? `<div class="context md">${md(q.context)}</div>` : '') +
+      `<div class="prompt md">${md(q.prompt)}</div>` +
+      `<p class="choose">${multi ? `Choose ${q.ans.length} answers:` : 'Choose 1 answer:'}</p>` +
+      `<div class="opts" role="${multi ? 'group' : 'radiogroup'}">${q.choices.map((c, i) => optHtml(q, a, i, multi)).join('')}</div>` +
+      expl + `<div class="foot">${foot}</div></div>`;
+  }
+  math(quizEl);
+  if (scroll) quizEl.scrollTop = 0;
+  if (focusI != null) quizEl.querySelector(`.opt[data-i="${focusI}"]`)?.focus();
+}
+function renderResults() {
+  const t = tally(allIdx), pct = QS.length ? Math.round(t.ok / QS.length * 100) : 0;
+  const missed = allIdx.filter(i => status(i) !== 'ok');
+  const bars = SECS.map((s, si) => {
+    const idx = allIdx.filter(i => QS[i].si === si), st = tally(idx), p = idx.length ? st.ok / idx.length * 100 : 0;
+    return `<div class="bar-row"><span class="crumb" style="color:var(--ink);font-weight:400">${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="bar-n">${st.ok}/${idx.length}</span></div>`;
+  }).join('');
+  const bits = [`<b>${pct}%</b>`];
+  if (t.bad) bits.push(`${t.bad} incorrect`);
+  if (t.none) bits.push(`${t.none} unanswered`);
+  if (S.flags.size) bits.push(`${S.flags.size} flagged`);
+  quizEl.innerHTML = `<div class="q-inner">${topbar('Results')}` +
+    `<p class="res-h">${t.ok} of ${QS.length} correct</p><p class="res-sub">${bits.join(' · ')}</p>` +
+    (SECS.length > 1 ? `<p class="res-label">By section</p><div class="bars">${bars}</div>` : '') +
+    (missed.length ? `<p class="res-label">To review</p><div class="miss">${missed.map(i => `<button data-q="${i}"><span class="st st-${status(i)}">${status(i) === 'bad' ? I.x : ''}</span><span class="m-t">${QS[i].n}. ${esc(topic(QS[i]))}</span><span class="m-s">${status(i) === 'bad' ? 'Incorrect' : 'Unanswered'}</span></button>`).join('')}</div>` : '') +
+    `<div class="foot" style="padding-top:0">` +
+    (missed.length ? `<button class="primary" data-act="retry">Retry ${missed.length === 1 ? 'this question' : `these ${missed.length} questions`}</button>` : '') +
+    (S.flags.size ? `<button class="link" data-act="review-flags">Review flagged</button>` : '') +
+    `<button class="link" data-act="restart">Start over</button></div></div>`;
+}
+
+/* ---------- actions ---------- */
+const narrow = () => innerWidth < 900, midChat = () => innerWidth < 1200;
+function renderAll(scroll) { renderSide(); renderQuiz(scroll); save(); }
+function goto(i) {
+  S.view = 'quiz'; S.cur = i; S.open[QS[i].si] = true;
+  if (narrow()) S.side = false;
+  renderAll(true);
+}
+function select(i) {
+  const q = QS[S.cur]; if (!q || i < 0 || i >= q.choices.length) return;
+  const a = S.ans[S.cur] || { sel: [], checked: false };
+  if (a.checked) return;
+  if (q.ans.length > 1) a.sel = a.sel.includes(i) ? a.sel.filter(x => x !== i) : [...a.sel, i].sort((x, y) => x - y);
+  else a.sel = [i];
+  S.ans[S.cur] = a; renderAll(false);
+}
+function check() {
+  const q = QS[S.cur], a = S.ans[S.cur];
+  if (!a || !a.sel.length || a.checked) return;
+  a.checked = true; a.correct = sameSet([...a.sel].sort((x, y) => x - y), q.ans);
+  renderAll(false);
+  quizEl.querySelector('.expl')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function next() { if (S.cur < QS.length - 1) goto(S.cur + 1); else { S.view = 'results'; renderAll(true); } }
+function act(name) {
+  if (name === 'side') { S.side = !S.side; renderSide(); }
+  else if (name === 'side-flag') { S.side = true; S.flagOpen = true; renderSide(); $('flagSec')?.scrollIntoView({ block: 'nearest' }); }
+  else if (name === 'chat') { S.chat = !S.chat; applyChat(); if (S.chat && !midChat()) ta.focus(); }
+  else if (name === 'mode') { S.modeChosen = true; applyMode(S.mode === 'dark' ? 'light' : 'dark'); store.set('mcq:mode', S.mode); renderQuiz(false); }
+  else if (name === 'flag') { S.flags.has(S.cur) ? S.flags.delete(S.cur) : S.flags.add(S.cur); renderAll(false); }
+  else if (name === 'check') check();
+  else if (name === 'next' || name === 'skip') next();
+  else if (name === 'results') { S.view = 'results'; if (narrow()) S.side = false; renderAll(true); }
+  else if (name === 'retry') { const m = allIdx.filter(i => status(i) !== 'ok'); m.forEach(i => delete S.ans[i]); if (m.length) goto(m[0]); }
+  else if (name === 'review-flags') { const f = allIdx.filter(i => S.flags.has(i)); if (f.length) goto(f[0]); }
+  else if (name === 'restart') { S.ans = {}; goto(0); }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-q],[data-sec],.opt');
+  if (!t) return;
+  if (t.classList.contains('opt')) return select(+t.dataset.i);
+  if (t.dataset.q != null) return goto(+t.dataset.q);
+  if (t.dataset.sec != null) {
+    if (t.dataset.sec === 'flag') S.flagOpen = !S.flagOpen; else S.open[t.dataset.sec] = !S.open[t.dataset.sec];
+    return renderSide();
+  }
+  act(t.dataset.act);
+});
+$('scrim').addEventListener('click', () => { if (narrow() && S.side) S.side = false; if (midChat() && S.chat) S.chat = false; renderSide(); applyChat(); });
+document.addEventListener('keydown', e => {
+  const tag = e.target.tagName;
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { if (midChat() && S.chat) { S.chat = false; applyChat(); } else if (narrow() && S.side) { S.side = false; renderSide(); } return; }
+  if (S.view !== 'quiz' || !QS.length) return;
+  const a = S.ans[S.cur];
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.classList?.contains('opt')) { e.preventDefault(); return select(+e.target.dataset.i); }
+  if (e.key === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); if (a && a.checked) next(); else check(); return; }
+  if (tag === 'BUTTON') return;
+  const k = e.key.toUpperCase();
+  let i = LET.indexOf(k);
+  if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+  if (i >= 0 && k.length === 1) { e.preventDefault(); select(i); }
+});
+
+/* ---------- chat ---------- */
+const turns = [];
+let pending = [], busy = false, ctl = null, imgLimits = null, chatDead = false;
+const chatReady = (window.claude && typeof window.claude.use === 'function')
+  ? Promise.resolve().then(() => window.claude.use('sample')).catch(() => null)
+  : Promise.resolve(null);
+if (!(window.claude && typeof window.claude.use === 'function')) document.body.classList.add('no-chat');
+chatReady.then(async s => {
+  if (!s) { document.body.classList.add('no-chat'); return; }
+  try { const lim = await s.limits(); imgLimits = lim && lim.images ? lim.images : null; } catch (e) { imgLimits = null; }
+  if (imgLimits) { addBtn.hidden = false; fileIn.accept = imgLimits.mediaTypes.join(','); }
+});
+function applyChat() { document.body.classList.toggle('chat-open', S.chat); }
+function setSend(mode) {
+  sendBtn.innerHTML = mode === 'stop' ? I.stop : I.up;
+  sendBtn.setAttribute('aria-label', mode === 'stop' ? 'Stop' : 'Send');
+  sendBtn.type = mode === 'stop' ? 'button' : 'submit';
+  sendBtn.disabled = mode !== 'stop' && (chatDead || (!ta.value.trim() && !pending.length));
+}
+function autosize() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; if (!busy) setSend('send'); }
+const scrollMsgs = () => { msgsEl.scrollTop = msgsEl.scrollHeight; };
+function renderThumbs() {
+  thumbsEl.hidden = !pending.length;
+  thumbsEl.innerHTML = '';
+  pending.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    const img = document.createElement('img'); img.alt = 'Attached image'; img.src = URL.createObjectURL(f);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Remove image'); b.innerHTML = I.close;
+    b.onclick = () => { pending.splice(i, 1); renderThumbs(); setSend(busy ? 'stop' : 'send'); };
+    d.append(img, b); thumbsEl.append(d);
+  });
+}
+function addFiles(list) {
+  if (!imgLimits) return;
+  for (const f of list) {
+    if (!imgLimits.mediaTypes.includes(f.type)) continue;
+    if (f.size > imgLimits.maxInputBytes) continue;
+    if (pending.length >= imgLimits.maxCount) break;
+    pending.push(f);
+  }
+  renderThumbs(); setSend(busy ? 'stop' : 'send');
+}
+addBtn.onclick = () => fileIn.click();
+fileIn.onchange = () => { addFiles(fileIn.files); fileIn.value = ''; };
+ta.addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (fs.length && imgLimits) { e.preventDefault(); addFiles(fs); } });
+chatEl.addEventListener('dragover', e => { if (imgLimits && [...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); chatEl.classList.add('drop'); } });
+chatEl.addEventListener('dragleave', e => { if (e.target === chatEl || !chatEl.contains(e.relatedTarget)) chatEl.classList.remove('drop'); });
+chatEl.addEventListener('drop', e => { if (!imgLimits) return; e.preventDefault(); chatEl.classList.remove('drop'); addFiles(e.dataTransfer.files); });
+ta.addEventListener('input', autosize);
+ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); } });
+$('composer').addEventListener('submit', e => { e.preventDefault(); if (!busy) send(); });
+sendBtn.addEventListener('click', e => { if (busy) { e.preventDefault(); ctl?.abort(); } });
+
+function addUser(text, files) {
+  $('chatEmpty')?.remove();
+  const w = document.createElement('div'); w.className = 'msg-u';
+  if (files.length) {
+    const im = document.createElement('div'); im.className = 'imgs';
+    files.forEach(f => { const i = document.createElement('img'); i.alt = 'Attached image'; i.src = URL.createObjectURL(f); im.append(i); });
+    w.append(im);
+  }
+  if (text) { const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text; w.append(b); }
+  msgsEl.append(w); scrollMsgs();
+}
+function addClaude() {
+  const w = document.createElement('div'); w.className = 'msg-c';
+  w.innerHTML = '<p class="who">Claude</p><div class="body md"><p class="thinking">Thinking…</p></div>';
+  msgsEl.append(w); scrollMsgs();
+  return { el: w, body: w.querySelector('.body') };
+}
+function note(target, text, err) { const p = document.createElement('p'); p.className = 'note' + (err ? ' err' : ''); p.textContent = text; target.append(p); scrollMsgs(); }
+
+const RULES = `You are Claude, a friendly and knowledgeable tutor built into a multiple-choice practice quiz titled "${TITLE}". The student chats with you in a side panel while they work through the quiz.
+
+Help the way a great tutor would in a normal conversation: answer exactly what they ask, explain concepts clearly, say why an answer is right or wrong, offer another angle or a worked example when something doesn't click, and write new practice questions when asked. Be direct, and give the answer if they ask for it. Keep replies concise (a few short paragraphs at most) unless they ask for more depth.
+
+Formatting: Markdown with short paragraphs, **bold** for key terms, bullet or numbered lists, \`inline code\` and fenced code blocks. Write math in LaTeX: $...$ inline and $$...$$ on its own line for display. Do not use HTML or tables. Write a literal dollar sign as \\$.
+
+Each of the student's messages comes with the current state of the quiz, so you always know which question they are looking at and what they picked. When they say "this question" or "my answer", they mean that question.`;
+function qBlock(i) {
+  const q = QS[i], a = S.ans[i];
+  const lines = [`Question ${q.n} of ${QS.length} (section: ${SECS[q.si].title})`];
+  if (q.context) lines.push('Context: ' + q.context);
+  lines.push('Question: ' + q.prompt);
+  q.choices.forEach((c, j) => lines.push(`${LET[j]}. ${c}`));
+  lines.push('Correct answer: ' + q.ans.map(n => LET[n]).join(', '));
+  if (q.explanation) lines.push('Explanation shown after checking: ' + q.explanation);
+  if (!a || !a.sel.length) lines.push('Student status: has not picked an answer yet.');
+  else if (!a.checked) lines.push(`Student status: has selected ${a.sel.map(n => LET[n]).join(', ')} but has not checked it yet.`);
+  else lines.push(`Student status: answered ${a.sel.map(n => LET[n]).join(', ')}, which is ${a.correct ? 'correct' : 'incorrect'}.`);
+  return lines.join('\n');
+}
+function overview() {
+  const t = tally(allIdx);
+  const list = allIdx.map(i => { const s = status(i), a = S.ans[i]; return `Q${QS[i].n} [${SECS[QS[i].si].title}] ${topic(QS[i])}: ${s === 'none' ? 'unanswered' : s === 'ok' ? 'correct' : 'incorrect, picked ' + a.sel.map(n => LET[n]).join(', ')}${S.flags.has(i) ? ' (flagged for review)' : ''}`; });
+  return `Quiz progress: ${t.ok} correct, ${t.bad} incorrect, ${t.none} unanswered, out of ${QS.length}.\n` + list.join('\n');
+}
+function buildInput() {
+  let hist = turns.slice(-16);
+  while (hist.length && hist[0].role !== 'user') hist = hist.slice(1);
+  const lastU = hist.length - 1;
+  const msgs = hist.map((t, k) => {
+    if (t.role === 'assistant') return { role: 'assistant', content: t.content };
+    const imgNote = t.imgs ? `\n(The student attached ${t.imgs} image${t.imgs > 1 ? 's' : ''} with this message.)` : '';
+    if (k !== lastU) return { role: 'user', content: (t.q != null ? `(Asked while on question ${QS[t.q].n}) ` : '(Asked on the results screen) ') + t.content + imgNote };
+    const state = S.view === 'results' || t.q == null ? 'The student is on the results screen.' : 'The student is looking at this question:\n' + qBlock(t.q);
+    return { role: 'user', content: `[Current quiz state]\n${state}\n\n${overview()}\n\n[Student's message]\n${t.content}${imgNote}` };
+  });
+  return [{ role: 'user', content: RULES }, ...msgs];
+}
+const ERR = {
+  rate_limited: e => e.reason === 'usage_limit' ? 'You’ve reached your Claude usage limit. Try again later.' : 'Too many messages at once. Wait a moment, then send again.',
+  session_expired: () => 'Your Claude session expired. Sign in again, then resend.',
+  image_rejected: () => 'That image couldn’t be used. Try a JPG or PNG under 20 MB.',
+  images_unavailable: () => 'Images can’t be sent here. Resend without the image.',
+  refused: () => 'Claude couldn’t help with that one. Try rephrasing.',
+  empty_completion: () => 'Claude didn’t return an answer. Try rephrasing or asking for less.',
+  prompt_too_large: () => 'That’s too much for one message. Try something shorter.'
+};
+const DEAD = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+async function send() {
+  const text = ta.value.trim();
+  if (busy || chatDead || (!text && !pending.length)) return;
+  const sample = await chatReady;
+  if (!sample) return;
+  const files = pending.slice();
+  pending = []; renderThumbs();
+  ta.value = ''; autosize();
+  turns.push({ role: 'user', content: text || 'Please look at the attached image.', q: S.view === 'quiz' && QS.length ? S.cur : null, imgs: files.length });
+  addUser(text, files);
+  const out = addClaude();
+  busy = true; ctl = new AbortController(); setSend('stop');
+  const opts = { cache: false, signal: ctl.signal, onText: ({ text: t }) => { out.body.innerHTML = md(t); scrollMsgs(); } };
+  if (files.length) opts.images = files;
+  try {
+    const res = await sample(buildInput(), opts);
+    out.body.innerHTML = md(res.text); math(out.body);
+    turns.push({ role: 'assistant', content: res.text });
+    if (res.truncated) note(out.el, 'This answer was cut short. Ask for a shorter or more focused answer.');
+  } catch (e) {
+    const code = e && e.code;
+    if (e && e.text && code !== 'refused') { out.body.innerHTML = md(e.text); math(out.body); turns.push({ role: 'assistant', content: e.text }); }
+    else if (code === 'cancelled') out.el.remove();
+    else out.body.innerHTML = '';
+    if (code === 'cancelled') { if (e.text) note(out.el, 'Stopped.'); }
+    else if (DEAD.includes(code)) { chatDead = true; ta.disabled = true; addBtn.hidden = true; note(out.el, 'Claude chat isn’t available for this quiz here.', true); }
+    else {
+      if (code === 'images_unavailable') { imgLimits = null; addBtn.hidden = true; }
+      note(out.el, (ERR[code] || (() => 'Something went wrong reaching Claude. Send your message again to retry.'))(e), true);
+    }
+    if (!out.body.textContent.trim() && code !== 'cancelled') out.body.remove();
+  } finally {
+    busy = false; ctl = null; setSend('send'); scrollMsgs();
+  }
+}
+
+/* ---------- start ---------- */
+addEventListener('resize', () => { applyChat(); });
+setSend('send');
+applyChat();
+renderAll(true);
+}
+</script>
+</body>
+</html>

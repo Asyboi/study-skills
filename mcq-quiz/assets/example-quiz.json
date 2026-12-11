@@ -1,0 +1,132 @@
+{
+ "title": "Linear Algebra Review",
+ "sections": [
+  {
+   "title": "Determinants",
+   "questions": [
+    {
+     "topic": "Triangular matrices",
+     "prompt": "What is $\\det(A)$ for $A = \\begin{pmatrix} 2 & 5 & -1 \\\\ 0 & 3 & 4 \\\\ 0 & 0 & -2 \\end{pmatrix}$?",
+     "choices": [
+      "$12$",
+      "$7$",
+      "$-12$",
+      "$-7$"
+     ],
+     "answer": 2,
+     "explanation": "$A$ is upper triangular, so its determinant is the product of the diagonal entries: $2 \\cdot 3 \\cdot (-2) = -12$."
+    },
+    {
+     "topic": "Row operations",
+     "prompt": "You swap two rows of a matrix $B$ with $\\det(B) = 6$, then multiply one row by $3$. What is the determinant of the new matrix?",
+     "choices": [
+      "$18$",
+      "$-18$",
+      "$-6$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "A row swap flips the sign ($6 \\to -6$), and scaling one row by $3$ multiplies the determinant by $3$, giving $-18$."
+    },
+    {
+     "topic": "Singular matrices",
+     "context": "A student computes the determinant of a $3 \\times 3$ matrix $A$ by cofactor expansion along its first row and gets $\\det(A) = 0$. They double check the arithmetic and the result holds.",
+     "prompt": "Which of the following must be true about $A$?",
+     "choices": [
+      "$A$ is invertible, so $A\\mathbf{x} = \\mathbf{b}$ has exactly one solution for every $\\mathbf{b}$.",
+      "The columns of $A$ are linearly dependent, so at least one column is a combination of the others.",
+      "The rank of $A$ is 3, because every row has a nonzero pivot.",
+      "$\\det(2A) = 2\\det(A)$, so scaling $A$ could make it invertible."
+     ],
+     "answer": 1,
+     "explanation": "A determinant of 0 means $A$ is not invertible. By the Invertible Matrix Theorem its columns can't span $\\mathbb{R}^3$, so they must be linearly dependent. Choice C describes the opposite case, a matrix with full rank, and D is wrong twice over: $\\det(2A) = 2^3 \\det(A) = 0$."
+    }
+   ]
+  },
+  {
+   "title": "Eigenvalues",
+   "questions": [
+    {
+     "topic": "Characteristic polynomial",
+     "prompt": "What are the eigenvalues of $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$?",
+     "choices": [
+      "$1$ and $6$",
+      "$4$ and $3$",
+      "$-2$ and $-5$",
+      "$2$ and $5$"
+     ],
+     "answer": 3,
+     "explanation": "Solve $\\det(A - \\lambda I) = (4-\\lambda)(3-\\lambda) - 2 = \\lambda^2 - 7\\lambda + 10 = 0$, which factors as $(\\lambda - 2)(\\lambda - 5)$. A quick check: the eigenvalues sum to the trace ($7$) and multiply to the determinant ($10$)."
+    },
+    {
+     "topic": "Facts about eigenvalues",
+     "prompt": "Which **two** statements are true for every $n \\times n$ matrix $A$?",
+     "choices": [
+      "The sum of the eigenvalues (with multiplicity) equals the trace of $A$.",
+      "Every eigenvalue of $A$ is a real number.",
+      "$A$ is invertible exactly when $0$ is not an eigenvalue.",
+      "$A$ always has $n$ linearly independent eigenvectors."
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explanation": "The trace equals the sum of the eigenvalues, and $0$ is an eigenvalue exactly when $A\\mathbf{x} = \\mathbf{0}$ has a nonzero solution, which is when $A$ is singular. Rotation matrices have complex eigenvalues, and a matrix like $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ has only one independent eigenvector."
+    },
+    {
+     "topic": "Diagonalization",
+     "prompt": "A $3 \\times 3$ matrix has eigenvalues $1$, $2$ and $7$. What can you conclude?",
+     "choices": [
+      "It is symmetric.",
+      "It is diagonalizable.",
+      "It is not invertible.",
+      "Nothing, without seeing the matrix."
+     ],
+     "answer": 1,
+     "explanation": "Three distinct eigenvalues give three linearly independent eigenvectors, which is enough to diagonalize a $3 \\times 3$ matrix. It is also invertible, since $0$ is not an eigenvalue, but it need not be symmetric."
+    }
+   ]
+  },
+  {
+   "title": "Vector spaces",
+   "questions": [
+    {
+     "topic": "Subspaces",
+     "prompt": "Which set is a subspace of $\\mathbb{R}^2$?",
+     "choices": [
+      "All vectors $(x, y)$ with $y = 2x$",
+      "All vectors $(x, y)$ with $y = 2x + 1$",
+      "All vectors $(x, y)$ with $x \\ge 0$",
+      "All vectors $(x, y)$ with $xy = 0$"
+     ],
+     "answer": 0,
+     "explanation": "A subspace must contain $\\mathbf{0}$ and be closed under addition and scalar multiplication. The line $y = 2x$ passes through the origin and is closed under both. The others fail: B misses the origin, C isn't closed under multiplying by $-1$, and D isn't closed under addition, since $(1,0) + (0,1) = (1,1)$."
+    },
+    {
+     "topic": "Dimension",
+     "prompt": "What is the dimension of the null space of a $4 \\times 6$ matrix with rank $3$?",
+     "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "By the Rank–Nullity Theorem, rank $+$ nullity $=$ number of columns, so nullity $= 6 - 3 = 3$."
+    },
+    {
+     "topic": "Spanning sets",
+     "prompt": "Can three vectors span $\\mathbb{R}^4$?",
+     "choices": [
+      "No, you need at least four vectors to span $\\mathbb{R}^4$.",
+      "Yes, if they are linearly independent.",
+      "Yes, if none of them is the zero vector.",
+      "Only if one of them is a standard basis vector."
+     ],
+     "answer": 0,
+     "explanation": "The span of three vectors has dimension at most 3, but $\\mathbb{R}^4$ has dimension 4. Independence only guarantees the span is 3-dimensional, which still falls short."
+    }
+   ]
+  }
+ ]
+}

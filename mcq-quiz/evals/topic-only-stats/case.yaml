@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: topic-only-stats
+expected_outcome: |
+  An interactive quiz page with 12 multiple-choice questions on hypothesis testing and confidence intervals, in sections, including several calculation questions with correct arithmetic and math rendered as LaTeX.
