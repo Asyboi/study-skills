@@ -1,0 +1,113 @@
+{
+ "title": "Cellular Respiration",
+ "sections": [
+  {
+   "title": "Glycolysis",
+   "cards": [
+    {
+     "topic": "Where it happens",
+     "front": "Where in the cell does glycolysis happen, and does it need oxygen?",
+     "back": "In the cytoplasm, and no, it doesn't need oxygen.",
+     "explanation": "That's why glycolysis can keep running during fermentation, as long as NAD+ is regenerated."
+    },
+    {
+     "topic": "Net yield",
+     "front": "What is the net yield of glycolysis per glucose?",
+     "back": "2 ATP, 2 NADH and 2 pyruvate.",
+     "explanation": "It makes 4 ATP but spends 2 in the investment phase, so the net is 2."
+    },
+    {
+     "topic": "Key regulated enzyme",
+     "front": "Which enzyme is the main control point of glycolysis, and what inhibits it?",
+     "back": "Phosphofructokinase (PFK), inhibited by high ATP and citrate.",
+     "explanation": "When the cell already has plenty of energy, PFK slows glycolysis down."
+    }
+   ]
+  },
+  {
+   "title": "Krebs cycle",
+   "cards": [
+    {
+     "topic": "Pyruvate oxidation",
+     "front": "What happens to pyruvate when it enters the mitochondrial matrix?",
+     "back": "It is converted to acetyl CoA, releasing CO2 and making NADH.",
+     "explanation": "This link reaction happens once per pyruvate, so twice per glucose."
+    },
+    {
+     "topic": "Citrate formation",
+     "front": "Which two molecules combine to start the Krebs cycle?",
+     "back": "Acetyl CoA (2C) and oxaloacetate (4C), making citrate (6C)."
+    },
+    {
+     "topic": "Yield per glucose",
+     "front": "What does the Krebs cycle produce per glucose (two turns)?",
+     "back": "2 ATP, 6 NADH, 2 FADH2 and 4 CO2.",
+     "explanation": "A common slip is counting only one turn. Each glucose gives two acetyl CoA, so the cycle runs twice."
+    }
+   ]
+  },
+  {
+   "title": "Electron transport",
+   "cards": [
+    {
+     "topic": "Chemiosmosis",
+     "front": "What drives ATP synthase during oxidative phosphorylation?",
+     "back": "The H+ gradient across the inner mitochondrial membrane (chemiosmosis).",
+     "explanation": "The electron transport chain pumps H+ into the intermembrane space, and H+ flows back into the matrix through ATP synthase."
+    },
+    {
+     "topic": "Final electron acceptor",
+     "front": "What is the final electron acceptor in the electron transport chain?",
+     "back": "Oxygen, which is reduced to water.",
+     "explanation": "Without O2, electrons back up and the chain stops, which is why oxidative phosphorylation needs oxygen."
+    },
+    {
+     "topic": "FADH2 vs NADH",
+     "front": "Why does FADH2 yield less ATP than NADH?",
+     "back": "FADH2 drops its electrons at complex II, skipping complex I, so fewer H+ are pumped.",
+     "explanation": "Fewer H+ pumped means a smaller gradient, so less ATP: about 1.5 ATP per FADH2 versus about 2.5 per NADH."
+    },
+    {
+     "topic": "Cyanide",
+     "front": "What does cyanide block, and what is the effect?",
+     "back": "It blocks complex IV, so electrons can't reach O2 and the whole chain stops.",
+     "explanation": "No electron flow means no H+ pumping and no gradient, so ATP production by oxidative phosphorylation stops."
+    },
+    {
+     "topic": "Oligomycin",
+     "front": "What does oligomycin block, and what happens to ATP output?",
+     "back": "It blocks ATP synthase, so ATP production by oxidative phosphorylation stops.",
+     "explanation": "H+ can't flow back through the synthase, the gradient builds up, and electron transport slows to a stop too. Compare with DNP, which leaks H+ and keeps electrons flowing but makes heat instead of ATP."
+    },
+    {
+     "topic": "DNP uncoupler",
+     "front": "What does DNP do to the mitochondria?",
+     "back": "It makes the inner membrane leaky to H+, so the gradient is lost as heat instead of making ATP.",
+     "explanation": "Electron transport keeps running, even faster, but it is uncoupled from ATP synthesis."
+    }
+   ]
+  },
+  {
+   "title": "Fermentation",
+   "cards": [
+    {
+     "topic": "Why ferment",
+     "front": "What is the purpose of fermentation?",
+     "back": "To regenerate NAD+ so glycolysis can keep making ATP without oxygen."
+    },
+    {
+     "topic": "Lactic acid vs alcohol",
+     "front": "What are the products of lactic acid fermentation and of alcohol fermentation?",
+     "back": "Lactic acid: lactate. Alcohol: ethanol and CO2.",
+     "explanation": "Muscle cells and some bacteria make lactate; yeast make ethanol and CO2."
+    },
+    {
+     "topic": "ATP comparison",
+     "front": "About how much ATP does fermentation make per glucose, compared with aerobic respiration?",
+     "back": "2 ATP, versus about 30 to 32 with aerobic respiration.",
+     "explanation": "Fermentation only gets the ATP from glycolysis, so cells must burn about 15 times more glucose for the same energy."
+    }
+   ]
+  }
+ ]
+}

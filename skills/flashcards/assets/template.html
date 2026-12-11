@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__DECK_TITLE__</title>
+<meta name="claude:search" content="__DECK_SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light;
+  --bg:#FAF9F5;--panel:#F3F1EA;--ink:#141413;--body:#3D3D3A;--muted:#73726C;--line:#E3E0D6;--ring:#A8A69D;
+  --hover:#EEEBE2;--current:#E8E5DA;--field:#FFFFFF;--field-line:#DAD7CC;--ph:#8F8D85;
+  --blue:#1865F2;--link:#1865F2;--on-blue:#FFFFFF;
+  --ok:#1F9D55;--ok-ink:#1A8A4A;--ok-tint:#E6F4EB;--bad:#E0473C;--bad-ink:#C93A30;--bad-tint:#FCEAE8;
+  --card-shadow:0 1px 2px rgba(20,20,19,.04),0 12px 32px rgba(20,20,19,.06);
+  --shadow:0 2px 10px rgba(20,20,19,.05);--float:0 4px 16px rgba(20,20,19,.08);--overlay:0 8px 40px rgba(20,20,19,.18)}
+:root[data-mode=dark]{color-scheme:dark;
+  --bg:#262624;--panel:#1F1E1D;--ink:#FAF9F5;--body:#C2C0B6;--muted:#9C9A92;--line:#3A3935;--ring:#6B6A65;
+  --hover:#2F2E2B;--current:#34332F;--field:#30302E;--field-line:#45443F;--ph:#8A8880;
+  --blue:#3B7BFF;--link:#7AAAFF;--on-blue:#FFFFFF;
+  --ok:#27A862;--ok-ink:#5CD18E;--ok-tint:#1C3324;--bad:#E5564B;--bad-ink:#FF8A80;--bad-tint:#3D2220;
+  --card-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 32px rgba(0,0,0,.3);
+  --shadow:0 2px 10px rgba(0,0,0,.25);--float:0 4px 16px rgba(0,0,0,.35);--overlay:0 8px 40px rgba(0,0,0,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block;flex:none}
+p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--hover);padding:1px 5px;border-radius:4px}
+pre{background:var(--hover);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 12px;text-align:left}
+pre code{background:none;padding:0;font-size:inherit}
+.md p{margin:0 0 12px}.md p:last-child,.md ul:last-child,.md ol:last-child,.md pre:last-child{margin-bottom:0}
+.md ul,.md ol{margin:0 0 12px;padding-left:22px}.md li{margin:2px 0}.md .md-h{font-weight:700}
+.nw{white-space:nowrap}
+.katex{font-size:1.06em}.katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+
+.app{display:flex;height:100vh;height:100dvh}
+
+/* Sidebar */
+.side{flex:none;width:300px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;z-index:40}
+.side.rail{width:56px;align-items:center;padding-top:16px;gap:6px}
+.side-head{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 0 20px;border-bottom:1px solid var(--line)}
+.side-title{font-weight:900;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-sub{font-size:13px;color:var(--muted)}
+.side-body{flex:1;overflow-y:auto;padding:14px 8px 24px}
+.sec-head{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:8px 12px 8px 8px;border-radius:6px;text-align:left;font-size:14px;font-weight:700}
+.sec-head:hover,.row:hover{background:var(--hover)}
+.chev{color:var(--muted);transition:transform .15s}
+.sec-head[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.sec-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-n{font-weight:400;font-size:13px;color:var(--muted);flex:none}
+.rows{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:7px 12px 7px 30px;border-radius:6px;text-align:left;font-size:14px;color:var(--body)}
+.row.cur{background:var(--current);color:var(--ink);font-weight:700}
+.row-t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sec{flex:none;max-width:42%;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.row .flag-mini{color:var(--blue)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%}
+.dot-none{border:1.5px solid var(--ring)}
+.dot-known{background:var(--ok)}.dot-almost{background:var(--ring)}.dot-missed{background:var(--bad)}
+.flagsec{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-size:11px;font-weight:700;line-height:18px;text-align:center;flex:none}
+.side-empty{margin:2px 12px 8px 30px;font-size:13px;color:var(--muted);line-height:1.45}
+.side-foot{margin-top:10px;padding:10px 12px 0;border-top:1px solid var(--line)}
+.icon-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;color:var(--muted);position:relative}
+.icon-btn:hover{background:var(--hover);color:var(--ink)}
+.icon-btn.outlined{width:32px;height:32px;border:1px solid var(--line);color:var(--body)}
+.rail .icon-btn.on{background:var(--current);color:var(--ink)}
+.rail .badge{position:absolute;top:1px;right:1px;min-width:15px;height:15px;line-height:15px;font-size:9px;padding:0 4px}
+
+/* Study area */
+.study{flex:1;overflow-y:auto;position:relative}
+.s-inner{width:100%;max-width:848px;min-height:100%;margin:0 auto;padding:0 64px;display:flex;flex-direction:column}
+.topbar{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.crumb{font-size:14px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:16px;flex:none}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}.count b{color:var(--ink)}
+.prog{flex:none;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .25s}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px 0 56px}
+
+.card{background:var(--field);border:1px solid var(--line);border-radius:8px;box-shadow:var(--card-shadow);min-height:420px;padding:28px 36px;display:flex;flex-direction:column;gap:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.flag-btn{width:32px;height:32px;margin:-8px -8px -8px 0;border-radius:6px;display:grid;place-items:center;color:var(--ring)}
+.flag-btn:hover{background:var(--hover);color:var(--body)}
+.flag-btn[aria-pressed=true]{color:var(--blue)}
+.front{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;line-height:1.3;font-weight:900;letter-spacing:-.01em;padding:8px 12px 60px}
+.front.long{font-size:24px;line-height:1.35}
+.front .md{max-width:100%}
+.front code{font-weight:400}
+.card[data-act=flip]{cursor:pointer;transition:border-color .12s}
+.card[data-act=flip]:hover{border-color:var(--field-line)}
+.q-small{flex:none;font-size:17px;line-height:25px;font-weight:700;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--line)}
+.q-small code{font-weight:400}
+.answer{font-size:26px;line-height:34px;font-weight:900;letter-spacing:-.01em}
+.answer code{font-weight:400}
+.expl{font-size:17px;line-height:27px;color:var(--body)}
+
+.hints{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--muted)}
+.hint{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 4px;border-radius:6px;color:var(--muted)}
+.hint:disabled{opacity:.4;cursor:default}
+button.hint:hover{color:var(--ink)}
+kbd{font:700 12px/1 Lato,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--field-line);border-radius:5px;padding:5px 8px;box-shadow:0 1px 0 var(--field-line);display:inline-flex;align-items:center;gap:4px}
+.grade{display:flex;flex-direction:column;gap:14px}
+.grade-q{font-size:15px;font-weight:700;text-align:center}
+.grade-row{display:flex;gap:12px}
+.g{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:6px;font-size:16px;font-weight:700;transition:filter .12s}
+.g:hover{filter:brightness(.97)}
+:root[data-mode=dark] .g:hover{filter:brightness(1.15)}
+.g .k{width:20px;height:20px;border:1px solid currentColor;border-radius:4px;display:grid;place-items:center;font-size:12px;line-height:1}
+.g-missed{background:var(--bad-tint);color:var(--bad-ink)}
+.g-almost{background:var(--current);color:var(--body)}
+.g-almost .k{border-color:var(--ring)}
+.g-known{background:var(--ok-tint);color:var(--ok-ink)}
+.g[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+
+/* Results */
+.results{padding:56px 0 64px}
+.res-h{font-size:56px;line-height:1.05;font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+.res-sub{font-size:17px;color:var(--body);margin-bottom:40px}
+.split{display:flex;gap:3px;height:8px;margin-bottom:12px}
+.split i{display:block;height:100%;border-radius:999px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--body);margin-bottom:48px}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend b{color:var(--ink)}
+.legend .dot{width:12px;height:12px}
+.res-label{font-size:15px;font-weight:700;margin-bottom:16px}
+.bars{display:flex;flex-direction:column;gap:14px;padding-bottom:40px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.bar-row{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) 44px;gap:16px;align-items:center;font-size:14px;color:var(--body)}
+.bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+.bar-n{text-align:right;color:var(--muted)}
+.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px}
+.primary{min-height:46px;padding:0 24px;border-radius:6px;background:var(--blue);color:var(--on-blue);font-weight:700;font-size:16px}
+.link{color:var(--link);font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:16px}
+.link:hover{text-decoration:underline}
+.side-foot .link{font-size:14px;min-height:32px}
+.empty{padding:80px 0;font-size:18px;color:var(--body)}
+
+/* Chat */
+.chat{flex:none;width:380px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:40}
+.chat-head{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;border-bottom:1px solid var(--line)}
+.chat-title{font-weight:700;font-size:16px}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+.msg-u{align-self:flex-end;max-width:85%;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.msg-u .bubble{background:var(--blue);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-u .imgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.msg-u .imgs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.msg-c .who{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.msg-c .body{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.msg-c .body p{margin:0 0 10px}
+.thinking{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.note.err{color:var(--bad-ink)}
+.composer{flex:none;padding:12px 16px 16px}
+.field{background:var(--field);border:1px solid var(--field-line);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px 16px;display:flex;flex-direction:column;gap:10px}
+.field:focus-within{border-color:var(--ring)}
+.field textarea{width:100%;border:0;outline:0;resize:none;background:none;color:var(--ink);font:16px/1.45 Lato,"Helvetica Neue",Arial,sans-serif;padding:2px 6px 0 0;max-height:160px}
+.field textarea::placeholder{color:var(--ph)}
+.field textarea:focus-visible{outline:none}
+.field-row{display:flex;align-items:center;gap:8px}
+.sp{flex:1}
+.add{width:32px;height:32px;border:1px solid var(--line);border-radius:8px}
+.send{width:32px;height:32px;flex:none;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.send:disabled{opacity:.4;cursor:default}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
+.chat.drop .field{border-color:var(--blue)}
+.fab{position:fixed;right:24px;bottom:24px;display:none;align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;background:var(--field);border:1px solid var(--field-line);box-shadow:var(--float);font-weight:700;font-size:15px;z-index:30}
+.fab svg{color:var(--blue)}
+body:not(.chat-open) .chat{display:none}
+body:not(.chat-open) .fab{display:flex}
+body.no-chat .chat,body.no-chat .fab{display:none!important}
+.scrim{display:none;position:fixed;inset:0;background:rgba(20,20,19,.3);z-index:35}
+
+@media (max-width:1199px){
+  .chat{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);box-shadow:var(--overlay)}
+  body.chat-open:not(.no-chat) .scrim{display:block}
+}
+@media (max-width:899px){
+  .side:not(.rail){position:fixed;left:0;top:0;bottom:0;width:min(300px,88%);box-shadow:var(--overlay)}
+  body.side-open .scrim{display:block}
+  .side.rail{width:52px}
+  .s-inner{padding:0 20px}
+  .stage{justify-content:flex-start;padding:24px 0 96px}
+  .card{min-height:340px;padding:22px 22px}
+  .front{font-size:26px}.front.long{font-size:21px}
+  .answer{font-size:22px;line-height:30px}
+  .grade-row{gap:8px}.g{padding:12px 6px;gap:8px;font-size:15px}
+  .res-h{font-size:40px}
+  .bar-row{grid-template-columns:minmax(0,110px) minmax(0,1fr) 40px;gap:10px}
+}
+@media (max-width:520px){.g .k{display:none}.g{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Cards"></aside>
+  <main class="study" id="study"></main>
+  <aside class="chat" id="chat" aria-label="Ask Claude">
+    <div class="chat-head">
+      <span class="chat-title">Ask Claude</span>
+      <button class="icon-btn" data-act="chat" aria-label="Collapse chat" title="Collapse chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M11 3v12"/></svg></button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <div class="field">
+        <div class="thumbs" id="thumbs" hidden></div>
+        <textarea id="ta" rows="1" placeholder="Ask about this card…" aria-label="Message Claude"></textarea>
+        <div class="field-row">
+          <button type="button" class="icon-btn add" id="addBtn" hidden aria-label="Attach an image" title="Attach an image"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.5v9M2.5 7h9"/></svg></button>
+          <input type="file" id="file" multiple hidden>
+          <span class="sp"></span>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send"></button>
+        </div>
+      </div>
+    </form>
+  </aside>
+  <button class="fab" id="fab" data-act="chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 4.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8L4.8 15v-2.5H5a2 2 0 0 1-2-2z"/></svg>Ask Claude</button>
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<script type="application/json" id="deck-data">__DECK_DATA__</script>
+<script>
+{
+/* ---------- data ---------- */
+const RAW = JSON.parse(document.getElementById('deck-data').textContent);
+const SECS = (RAW.sections && RAW.sections.length ? RAW.sections : [{ title: RAW.title || 'Cards', cards: RAW.cards || [] }])
+  .map(s => ({ title: String(s.title || 'Cards'), cards: s.cards || [] }));
+const CS = [];
+SECS.forEach((s, si) => s.cards.forEach(c => CS.push({ ...c, si, n: CS.length + 1, front: String(c.front ?? ''), back: String(c.back ?? '') })));
+const TITLE = String(RAW.title || 'Flashcards');
+const ALL = CS.map((c, i) => i);
+/* A card graded Missed or Almost comes back this many cards later in the session, at most MAX_AGAIN times.
+   The first grade a card gets in a session is the one that counts for results; those automatic repeats are
+   practice and don't change it. Moving to a card on purpose (the arrows or the sidebar) does let you
+   change its grade. */
+const AGAIN = { missed: 3, almost: 6 }, MAX_AGAIN = 3;
+
+/* ---------- state ---------- */
+const KEY = 'fc:' + (() => { let h = 0; const s = TITLE + '|' + CS.map(c => c.front).join('|'); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); })();
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const saved = store.get(KEY) || {};
+const okIdx = i => Number.isInteger(i) && i >= 0 && i < CS.length;
+const S = {
+  grades: saved.grades && typeof saved.grades === 'object' ? saved.grades : {},
+  flags: new Set((Array.isArray(saved.flags) ? saved.flags : []).filter(okIdx)),
+  queue: Array.isArray(saved.queue) && saved.queue.length && saved.queue.every(okIdx) ? saved.queue : ALL.slice(),
+  pos: 0,
+  seen: new Set((Array.isArray(saved.seen) ? saved.seen : []).filter(okIdx)),
+  again: saved.again && typeof saved.again === 'object' ? saved.again : {},
+  flipped: false,
+  revisit: -1,
+  only: null,
+  view: saved.view === 'results' ? 'results' : 'card',
+  open: {},
+  flagOpen: true,
+  side: innerWidth >= 900,
+  chat: innerWidth >= 1200,
+  mode: null,
+  modeChosen: false
+};
+S.pos = Math.min(Math.max(0, saved.pos | 0), S.queue.length);
+if (S.pos >= S.queue.length) S.view = 'results';
+const save = () => store.set(KEY, { grades: S.grades, flags: [...S.flags], queue: S.queue, pos: S.pos, seen: [...S.seen], again: S.again, view: S.view });
+const curIdx = () => S.view === 'card' && S.pos < S.queue.length ? S.queue[S.pos] : null;
+if (curIdx() != null) S.open[CS[curIdx()].si] = true; else S.open[0] = true;
+
+const root = document.documentElement;
+const savedMode = store.get('fc:mode');
+function viewerMode() {
+  const t = root.getAttribute('data-theme');
+  if (t === 'dark' || t === 'light') return t;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyMode(m) { S.mode = m; root.setAttribute('data-mode', m); }
+if (savedMode === 'dark' || savedMode === 'light') { S.modeChosen = true; applyMode(savedMode); } else applyMode(viewerMode());
+new MutationObserver(() => { if (!S.modeChosen) { applyMode(viewerMode()); renderStudy(false); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!S.modeChosen) { applyMode(viewerMode()); renderStudy(false); } });
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const sideEl = $('side'), studyEl = $('study'), msgsEl = $('msgs'), ta = $('ta'), sendBtn = $('sendBtn'), addBtn = $('addBtn'), fileIn = $('file'), thumbsEl = $('thumbs'), chatEl = $('chat');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = {
+  moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
+  sun: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>',
+  panelL: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M7 3v12"/></svg>',
+  chev: '<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5 7 9l3.5-3.5"/></svg>',
+  list: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.5 5H15M6.5 9H15M6.5 13H15"/><circle cx="3.5" cy="5" r=".9" fill="currentColor"/><circle cx="3.5" cy="9" r=".9" fill="currentColor"/><circle cx="3.5" cy="13" r=".9" fill="currentColor"/></svg>',
+  flag: '<svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 15V2h9l-2 3.5L11 9H2"/></svg>',
+  flagOn: '<svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 15V2h9l-2 3.5L11 9H2"/></svg>',
+  flagMini: '<svg class="flag-mini" width="11" height="13" viewBox="0 0 14 16" fill="currentColor"><path d="M2 15V2h9l-2 3.5L11 9H2"/></svg>',
+  up: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5v-9M3 6.5l4-4 4 4"/></svg>',
+  stop: '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor"/></svg>',
+  close: '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 2.5 5 5m0-5-5 5"/></svg>',
+  arrows: '<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H1.5M4.5 2 1.5 5l3 3M13 5h7.5M17.5 2l3 3-3 3"/></svg>'
+};
+
+/* Small, safe Markdown: everything is escaped first; math is left as text for KaTeX. */
+function mdInline(src) {
+  const keep = [];
+  const put = h => '\u0000' + (keep.push(h) - 1) + '\u0000';
+  let s = String(src ?? '');
+  s = s.replace(/`([^`\n]+)`/g, (m, c) => put('<code>' + esc(c) + '</code>'));
+  s = s.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]/g, m => put(esc(m)));
+  // Inline math keeps its trailing punctuation on the same line ("$\mathbb{R}^3$," never breaks before the comma).
+  s = s.replace(/(\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?\$)([.,;:!?)\]]*)/g, (m, mth, p) => put(p ? '<span class="nw">' + esc(mth) + esc(p) + '</span>' : esc(mth)));
+  s = esc(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[i]);
+}
+const LIST_RE = /^\s*([-*+]|\d+[.)])\s+/;
+function md(src) {
+  const out = [], lines = String(src ?? '').replace(/\r/g, '').split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*```/.test(l)) {
+      const buf = []; i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    if (l.trim() === '$$') {
+      const buf = [l]; i++;
+      while (i < lines.length) { const t = lines[i++]; buf.push(t); if (/\$\$\s*$/.test(t)) break; }
+      out.push('<p>' + esc(buf.join('\n')) + '</p>');
+      continue;
+    }
+    const h = l.match(/^#{1,4}\s+(.*)/);
+    if (h) { out.push('<p class="md-h">' + mdInline(h[1]) + '</p>'); i++; continue; }
+    if (LIST_RE.test(l)) {
+      const ordered = /^\s*\d/.test(l), items = [];
+      while (i < lines.length && LIST_RE.test(lines[i])) {
+        let t = lines[i++].replace(LIST_RE, '');
+        while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !LIST_RE.test(lines[i])) t += ' ' + lines[i++].trim();
+        items.push('<li>' + mdInline(t) + '</li>');
+      }
+      out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+      continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^\s*```/.test(lines[i]) && !LIST_RE.test(lines[i]) && !/^#{1,4}\s/.test(lines[i]) && lines[i].trim() !== '$$') buf.push(lines[i++]);
+    out.push('<p>' + mdInline(buf.join('\n')).replace(/\n/g, '<br>') + '</p>');
+  }
+  return out.join('');
+}
+function math(el) {
+  if (!el || !window.renderMathInElement) return;
+  try {
+    window.renderMathInElement(el, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false }],
+      throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  } catch (e) {}
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+const KX = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/';
+loadScript(KX + 'katex.min.js').then(() => loadScript(KX + 'contrib/auto-render.min.js')).then(() => { math(studyEl); math(msgsEl); }).catch(() => {});
+
+/* ---------- grading ---------- */
+const grade = i => S.grades[i] || 'none';
+const tally = list => list.reduce((t, i) => { t[grade(i)]++; return t; }, { known: 0, almost: 0, missed: 0, none: 0 });
+const topic = c => c.topic ? String(c.topic) : String(c.front || '').replace(/[`*$\\#]/g, '').replace(/\s+/g, ' ').slice(0, 60);
+const plural = (n, one, many) => n === 1 ? one : many;
+
+/* ---------- sidebar ---------- */
+function rowHtml(i, inFlagged) {
+  const c = CS[i], cur = i === curIdx();
+  const icon = inFlagged ? I.flagMini : `<span class="dot dot-${grade(i)}" aria-label="${{ known: 'Knew it', almost: 'Almost', missed: 'Missed it', none: 'Not studied yet' }[grade(i)]}"></span>`;
+  const right = inFlagged ? `<span class="row-sec">${esc(SECS[c.si].title)}</span>` : (S.flags.has(i) ? I.flagMini : '');
+  return `<button class="row${cur ? ' cur' : ''}" data-c="${i}"${inFlagged ? ' data-from="flag"' : ''}${cur ? ' aria-current="true"' : ''}>${icon}<span class="row-t">${c.n}. ${esc(topic(c))}</span>${right}</button>`;
+}
+function renderSide() {
+  document.body.classList.toggle('side-open', S.side);
+  const flagged = ALL.filter(i => S.flags.has(i));
+  if (!S.side) {
+    sideEl.className = 'side rail';
+    sideEl.innerHTML =
+      `<button class="icon-btn" data-act="side" aria-label="Expand sidebar" title="Expand sidebar">${I.panelL}</button>` +
+      `<button class="icon-btn on" data-act="side" aria-label="Show cards" title="Cards">${I.list}</button>` +
+      `<button class="icon-btn" data-act="side-flag" aria-label="Show flagged cards" title="Flagged for review">${I.flag}${flagged.length ? `<span class="badge">${flagged.length}</span>` : ''}</button>`;
+    return;
+  }
+  sideEl.className = 'side';
+  const t = tally(ALL);
+  const secs = SECS.map((s, si) => {
+    const idx = ALL.filter(i => CS[i].si === si), st = tally(idx), open = !!S.open[si];
+    return `<div class="sec"><button class="sec-head" data-sec="${si}" aria-expanded="${open}">${I.chev}<span class="sec-name">${esc(s.title)}</span><span class="sec-n">${st.known}/${idx.length}</span></button>` +
+      (open ? `<div class="rows">${idx.map(i => rowHtml(i, false)).join('')}</div>` : '') + '</div>';
+  }).join('');
+  const fl = `<div class="sec flagsec" id="flagSec"><button class="sec-head" data-sec="flag" aria-expanded="${S.flagOpen}">${I.chev}<span class="sec-name">Flagged for review</span>${flagged.length ? `<span class="badge">${flagged.length}</span>` : ''}</button>` +
+    (S.flagOpen ? (flagged.length ? `<div class="rows">${flagged.map(i => rowHtml(i, true)).join('')}</div>` : '<p class="side-empty">Nothing flagged yet. Press F or use the flag on a card to save it here.</p>') : '') + '</div>';
+  const scrollTop = sideEl.querySelector('.side-body')?.scrollTop || 0;
+  sideEl.innerHTML =
+    `<div class="side-head"><div style="min-width:0"><p class="side-title" title="${esc(TITLE)}">${esc(TITLE)}</p><p class="side-sub">${t.known} of ${CS.length} known</p></div>` +
+    `<button class="icon-btn" data-act="side" aria-label="Collapse sidebar" title="Collapse sidebar">${I.panelL}</button></div>` +
+    `<nav class="side-body">${secs}${fl}<div class="side-foot"><button class="link" data-act="results">See results</button></div></nav>`;
+  sideEl.querySelector('.side-body').scrollTop = scrollTop;
+}
+
+/* ---------- study area ---------- */
+function topbar(label, right) {
+  return `<div class="topbar"><span class="crumb">${esc(label)}</span><div class="top-right">${right}` +
+    `<button class="icon-btn outlined" data-act="mode" aria-label="Switch to ${S.mode === 'dark' ? 'light' : 'dark'} mode" title="Switch to ${S.mode === 'dark' ? 'light' : 'dark'} mode">${S.mode === 'dark' ? I.sun : I.moon}</button></div></div>`;
+}
+const progress = p => `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i style="width:${p}%"></i></div>`;
+/* When you come back to a card on purpose, its current grade is marked so you can see it and pick another. */
+const canRegrade = i => S.revisit === S.pos && S.seen.has(i) && S.grades[i] != null;
+const gBtn = (i, g, k, label) => { const on = canRegrade(i) && S.grades[i] === g;
+  return `<button class="g g-${g}" data-g="${g}" aria-pressed="${on}"${on ? ' title="Your current grade"' : ''}><span class="k">${k}</span>${label}</button>`; };
+function cardHtml(i) {
+  const c = CS[i], flagged = S.flags.has(i);
+  const flagBtn = `<button class="flag-btn" data-act="flag" aria-pressed="${flagged}" aria-label="${flagged ? 'Remove flag' : 'Flag for review'}" title="${flagged ? 'Flagged for review' : 'Flag for review'} (F)">${flagged ? I.flagOn : I.flag}</button>`;
+  if (!S.flipped) {
+    const long = c.front.length > 110 || /```|\n/.test(c.front);
+    return `<div class="card" data-act="flip" title="Click to flip" aria-live="polite"><div class="card-head"><span class="label">Question</span>${flagBtn}</div>` +
+      `<div class="front${long ? ' long' : ''}"><div class="md">${md(c.front)}</div></div>` +
+      `</div>` +
+      `<div class="hints"><button class="hint" data-act="flip"><kbd>Space</kbd>flip</button><button class="hint" data-act="flag"><kbd>F</kbd>flag</button>` +
+      `<span class="hint"><button class="hint" data-act="prev" style="padding:0" aria-label="Previous card"${canStep(-1) ? '' : ' disabled'}><kbd>${I.arrows}</kbd></button><button class="hint" data-act="prev" style="padding:0"${canStep(-1) ? '' : ' disabled'}>previous</button>/<button class="hint" data-act="next" style="padding:0"${canStep(1) ? '' : ' disabled'}>next</button></span></div>`;
+  }
+  return `<div class="card" data-act="flip" title="Click to flip back" aria-live="polite"><div class="card-head"><span class="label">Answer</span>${flagBtn}</div>` +
+    `<div class="q-small md">${md(c.front)}</div>` +
+    `<div class="answer md">${md(c.back)}</div>` +
+    (c.explanation ? `<div class="expl md">${md(c.explanation)}</div>` : '') + `</div>` +
+    `<div class="grade"><p class="grade-q">How well did you know it?</p><div class="grade-row">` +
+    gBtn(i, 'missed', 1, 'Missed it') + gBtn(i, 'almost', 2, 'Almost') + gBtn(i, 'known', 3, 'Knew it') + `</div></div>`;
+}
+function renderStudy(scroll) {
+  if (!CS.length) studyEl.innerHTML = `<div class="s-inner">${topbar(TITLE, '')}<p class="empty">This deck has no cards yet.</p></div>`;
+  else if (S.view === 'results') renderResults();
+  else {
+    const i = curIdx(), c = CS[i];
+    const fl = S.only === 'flag' && S.flags.has(i) ? ALL.filter(x => S.flags.has(x)) : null;
+    const count = fl ? `Flagged <b>${fl.indexOf(i) + 1}</b> of ${fl.length}` : `Card <b>${c.n}</b> of ${CS.length}`;
+    studyEl.innerHTML = `<div class="s-inner">${topbar(fl ? 'Flagged for review' : SECS[c.si].title, `<span class="count">${count}</span>`)}` +
+      progress(S.queue.length ? S.pos / S.queue.length * 100 : 0) + `<div class="stage">${cardHtml(i)}</div></div>`;
+  }
+  math(studyEl);
+  if (scroll) studyEl.scrollTop = 0;
+}
+function summary(t) {
+  const review = t.missed + t.almost;
+  const bits = [];
+  if (!review && !t.none) return 'You knew every card. Nice work.';
+  if (review) {
+    const bySec = SECS.map((s, si) => ALL.filter(i => CS[i].si === si && (grade(i) === 'missed' || grade(i) === 'almost')).length);
+    const top = bySec.indexOf(Math.max(...bySec));
+    bits.push(`${review} ${plural(review, 'card', 'cards')} to look at again` + (SECS.length > 1 && bySec[top] > 1 && review > bySec[top] ? `, ${bySec[top]} of them in ${SECS[top].title}` : SECS.length > 1 && bySec[top] === review ? `, all in ${SECS[top].title}` : ''));
+  }
+  if (t.none) bits.push(`${t.none} not studied yet`);
+  return bits.join('. ') + '.';
+}
+function renderResults() {
+  const t = tally(ALL), review = ALL.filter(i => grade(i) === 'missed' || grade(i) === 'almost'), unseen = ALL.filter(i => grade(i) === 'none');
+  const seg = (n, col) => n ? `<i style="flex:${n};background:${col}"></i>` : '';
+  const leg = (n, cls, label) => `<span><i class="dot dot-${cls}"></i><b>${n}</b> ${label}</span>`;
+  const bars = SECS.map((s, si) => {
+    const idx = ALL.filter(i => CS[i].si === si), st = tally(idx), p = idx.length ? st.known / idx.length * 100 : 0;
+    return `<div class="bar-row"><span class="bar-name">${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="bar-n">${st.known}/${idx.length}</span></div>`;
+  }).join('');
+  const done = S.pos >= S.queue.length;
+  const main = review.length ? `<button class="primary" data-act="review-missed">Review ${review.length} missed ${plural(review.length, 'card', 'cards')}</button>`
+    : unseen.length ? `<button class="primary" data-act="review-unseen">Study ${unseen.length} new ${plural(unseen.length, 'card', 'cards')}</button>` : '';
+  studyEl.innerHTML = `<div class="s-inner">${topbar('Results', `<span class="count">${done ? 'Session complete' : 'Session in progress'}</span>`)}` +
+    progress(done ? 100 : S.queue.length ? S.pos / S.queue.length * 100 : 0) +
+    `<div class="results"><p class="res-h">${t.known} of ${CS.length} known</p><p class="res-sub">${esc(summary(t))}</p>` +
+    `<div class="split" aria-hidden="true">${seg(t.known, 'var(--ok)')}${seg(t.almost, 'var(--ring)')}${seg(t.missed, 'var(--bad)')}${seg(t.none, 'var(--line)')}</div>` +
+    `<div class="legend">${leg(t.known, 'known', 'Knew it')}${leg(t.almost, 'almost', 'Almost')}${leg(t.missed, 'missed', 'Missed it')}${t.none ? leg(t.none, 'none', 'Not studied') : ''}</div>` +
+    (SECS.length > 1 ? `<p class="res-label">By section</p><div class="bars">${bars}</div>` : '<div class="bars" style="padding:0"></div>') +
+    `<div class="foot">${main}` +
+    (S.flags.size ? `<button class="link" data-act="review-flags">Review flagged</button>` : '') +
+    (!done ? `<button class="link" data-act="resume">Back to cards</button>` : '') +
+    `<button class="link" data-act="restart">Start over</button></div></div></div>`;
+}
+
+/* ---------- actions ---------- */
+const narrow = () => innerWidth < 900, midChat = () => innerWidth < 1200;
+function renderAll(scroll) { renderSide(); renderStudy(scroll); save(); }
+function show() {
+  S.view = S.pos < S.queue.length ? 'card' : 'results'; S.flipped = false;
+  const i = curIdx(); if (i != null) S.open[CS[i].si] = true;
+  renderAll(true);
+}
+function startSession(list) { if (!list.length) return; S.queue = list.slice(); S.pos = 0; S.revisit = -1; S.only = null; S.seen = new Set(); S.again = {}; if (narrow()) S.side = false; show(); }
+/* Opening a card from the Flagged list keeps the arrows (and grading) to flagged cards until you open
+   one from a section. */
+function gotoCard(i, fromFlag) {
+  if (narrow()) S.side = false;
+  S.only = fromFlag ? 'flag' : null;
+  if (S.view === 'card' && curIdx() === i) { renderAll(false); return; }
+  moveTo(i);
+}
+/* Move to a card's own place in the session: its next appearance from here on, else its latest one
+   before. Only a card that isn't in this session at all (say, during a review of missed cards) gets
+   added at the current spot. A card reached this way can be re-graded. */
+function moveTo(i) {
+  let at = S.queue.indexOf(i, S.pos);
+  if (at < 0 && S.pos > 0) at = S.queue.lastIndexOf(i, S.pos - 1);
+  if (at < 0) { at = Math.min(S.pos, S.queue.length); S.queue.splice(at, 0, i); }
+  S.pos = at; S.revisit = at; show();
+}
+/* The arrows step through the session's cards in deck order (card 5, then 6), whichever card you are on
+   and however you got there, passing over queued repeats. Grading is what moves along the session queue.
+   Previous on the first card does nothing, and nothing wraps around. Next on the last card ends the
+   session at the results, where the arrows stop. In flagged-only mode the arrows move between flagged
+   cards (still working if you unflag the one you're on), and next on the last one does nothing. */
+function neighbour(d) {
+  const cur = curIdx(); if (cur == null) return null;
+  const cards = S.only === 'flag' ? ALL.filter(i => S.flags.has(i)) : [...new Set(S.queue)].sort((a, b) => a - b);
+  return (d > 0 ? cards.find(i => i > cur) : cards.filter(i => i < cur).pop()) ?? null;
+}
+const canStep = d => neighbour(d) != null || (d > 0 && S.only !== 'flag');
+function step(d) {
+  if (S.view !== 'card') return;
+  const t = neighbour(d);
+  if (t != null) return moveTo(t);
+  if (d > 0 && S.only !== 'flag') { S.pos = S.queue.length; show(); }
+}
+/* Flip in two halves: turn the card edge-on, swap in the other side, turn it back.
+   Doing it this way lets the two sides have different heights without a jump. */
+let flipping = false;
+function flip() {
+  if (S.view !== 'card' || curIdx() == null || flipping) return;
+  const card = studyEl.querySelector('.card');
+  const swap = () => { S.flipped = !S.flipped; renderStudy(false); };
+  if (!card || !card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  flipping = true;
+  const turn = deg => `perspective(1600px) rotateY(${deg}deg)`;
+  const dir = S.flipped ? -1 : 1;
+  card.animate([{ transform: turn(0) }, { transform: turn(90 * dir) }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' })
+    .finished.then(() => {
+      swap();
+      studyEl.querySelector('.card')?.animate([{ transform: turn(-90 * dir) }, { transform: turn(0) }], { duration: 230, easing: 'cubic-bezier(0,0,.2,1)' });
+      studyEl.querySelector('.grade, .hints')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 120, easing: 'ease-out', fill: 'backwards' });
+    })
+    .catch(swap)
+    .finally(() => { flipping = false; });
+}
+function rate(g) {
+  const i = curIdx(); if (i == null || !S.flipped) return;
+  const regrade = canRegrade(i);
+  if (!S.seen.has(i) || regrade) { S.grades[i] = g; S.seen.add(i); }
+  // Changing a grade to Knew it on purpose drops the repeats it had queued up.
+  if (regrade && g === 'known') S.queue = S.queue.slice(0, S.pos + 1).concat(S.queue.slice(S.pos + 1).filter(x => x !== i));
+  else if (AGAIN[g] && (S.again[i] | 0) < MAX_AGAIN) {
+    S.again[i] = (S.again[i] | 0) + 1;
+    const later = S.queue.slice(S.pos + 1);
+    const at = later.indexOf(i);
+    if (at >= 0) later.splice(at, 1);
+    later.splice(Math.min(AGAIN[g], later.length), 0, i);
+    S.queue = S.queue.slice(0, S.pos + 1).concat(later);
+  }
+  if (S.only === 'flag') {
+    // On the last flagged card, stay put with the new grade showing.
+    if (neighbour(1) != null) return step(1);
+    S.revisit = S.pos; return renderAll(false);
+  }
+  S.pos++; show();
+}
+function act(name) {
+  if (name === 'side') { S.side = !S.side; renderSide(); }
+  else if (name === 'side-flag') { S.side = true; S.flagOpen = true; renderSide(); $('flagSec')?.scrollIntoView({ block: 'nearest' }); }
+  else if (name === 'chat') { S.chat = !S.chat; applyChat(); if (S.chat && !midChat()) ta.focus(); }
+  else if (name === 'mode') { S.modeChosen = true; applyMode(S.mode === 'dark' ? 'light' : 'dark'); store.set('fc:mode', S.mode); renderStudy(false); }
+  else if (name === 'flag') { const i = curIdx(); if (i == null) return; S.flags.has(i) ? S.flags.delete(i) : S.flags.add(i); renderAll(false); }
+  else if (name === 'flip') flip();
+  else if (name === 'prev') step(-1);
+  else if (name === 'next') step(1);
+  else if (name === 'results') { S.view = 'results'; if (narrow()) S.side = false; renderAll(true); }
+  else if (name === 'resume') show();
+  else if (name === 'review-missed') startSession(ALL.filter(i => grade(i) === 'missed' || grade(i) === 'almost'));
+  else if (name === 'review-unseen') startSession(ALL.filter(i => grade(i) === 'none'));
+  else if (name === 'review-flags') startSession(ALL.filter(i => S.flags.has(i)));
+  else if (name === 'restart') { S.grades = {}; startSession(ALL); }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-c],[data-sec],[data-g]');
+  if (!t) return;
+  if (t.dataset.g) return rate(t.dataset.g);
+  // Clicking anywhere on the card flips it, but not when the click ends a text selection.
+  if (t.classList.contains('card') && String(getSelection?.() || '').trim()) return;
+  if (t.dataset.c != null) return gotoCard(+t.dataset.c, t.dataset.from === 'flag');
+  if (t.dataset.sec != null) {
+    if (t.dataset.sec === 'flag') S.flagOpen = !S.flagOpen; else S.open[t.dataset.sec] = !S.open[t.dataset.sec];
+    return renderSide();
+  }
+  act(t.dataset.act);
+});
+$('scrim').addEventListener('click', () => { if (narrow() && S.side) S.side = false; if (midChat() && S.chat) S.chat = false; renderSide(); applyChat(); });
+document.addEventListener('keydown', e => {
+  const tag = e.target.tagName;
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { if (midChat() && S.chat) { S.chat = false; applyChat(); } else if (narrow() && S.side) { S.side = false; renderSide(); } return; }
+  if (S.view !== 'card' || !CS.length) return;
+  if (e.key === ' ' || (e.key === 'Enter' && tag !== 'BUTTON')) { e.preventDefault(); return flip(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); return act('prev'); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); return act('next'); }
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); return act('flag'); }
+  const g = { 1: 'missed', 2: 'almost', 3: 'known' }[e.key];
+  if (g && S.flipped) { e.preventDefault(); rate(g); }
+});
+
+/* ---------- chat ---------- */
+const turns = [];
+let pending = [], busy = false, ctl = null, imgLimits = null, chatDead = false;
+const chatReady = (window.claude && typeof window.claude.use === 'function')
+  ? Promise.resolve().then(() => window.claude.use('sample')).catch(() => null)
+  : Promise.resolve(null);
+if (!(window.claude && typeof window.claude.use === 'function')) document.body.classList.add('no-chat');
+chatReady.then(async s => {
+  if (!s) { document.body.classList.add('no-chat'); return; }
+  try { const lim = await s.limits(); imgLimits = lim && lim.images ? lim.images : null; } catch (e) { imgLimits = null; }
+  if (imgLimits) { addBtn.hidden = false; fileIn.accept = imgLimits.mediaTypes.join(','); }
+});
+function applyChat() { document.body.classList.toggle('chat-open', S.chat); }
+function setSend(mode) {
+  sendBtn.innerHTML = mode === 'stop' ? I.stop : I.up;
+  sendBtn.setAttribute('aria-label', mode === 'stop' ? 'Stop' : 'Send');
+  sendBtn.type = mode === 'stop' ? 'button' : 'submit';
+  sendBtn.disabled = mode !== 'stop' && (chatDead || (!ta.value.trim() && !pending.length));
+}
+function autosize() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; if (!busy) setSend('send'); }
+const scrollMsgs = () => { msgsEl.scrollTop = msgsEl.scrollHeight; };
+function renderThumbs() {
+  thumbsEl.hidden = !pending.length;
+  thumbsEl.innerHTML = '';
+  pending.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    const img = document.createElement('img'); img.alt = 'Attached image'; img.src = URL.createObjectURL(f);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Remove image'); b.innerHTML = I.close;
+    b.onclick = () => { pending.splice(i, 1); renderThumbs(); setSend(busy ? 'stop' : 'send'); };
+    d.append(img, b); thumbsEl.append(d);
+  });
+}
+function addFiles(list) {
+  if (!imgLimits) return;
+  for (const f of list) {
+    if (!imgLimits.mediaTypes.includes(f.type)) continue;
+    if (f.size > imgLimits.maxInputBytes) continue;
+    if (pending.length >= imgLimits.maxCount) break;
+    pending.push(f);
+  }
+  renderThumbs(); setSend(busy ? 'stop' : 'send');
+}
+addBtn.onclick = () => fileIn.click();
+fileIn.onchange = () => { addFiles(fileIn.files); fileIn.value = ''; };
+ta.addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (fs.length && imgLimits) { e.preventDefault(); addFiles(fs); } });
+chatEl.addEventListener('dragover', e => { if (imgLimits && [...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); chatEl.classList.add('drop'); } });
+chatEl.addEventListener('dragleave', e => { if (e.target === chatEl || !chatEl.contains(e.relatedTarget)) chatEl.classList.remove('drop'); });
+chatEl.addEventListener('drop', e => { if (!imgLimits) return; e.preventDefault(); chatEl.classList.remove('drop'); addFiles(e.dataTransfer.files); });
+ta.addEventListener('input', autosize);
+ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); } });
+$('composer').addEventListener('submit', e => { e.preventDefault(); if (!busy) send(); });
+sendBtn.addEventListener('click', e => { if (busy) { e.preventDefault(); ctl?.abort(); } });
+
+function addUser(text, files) {
+  const w = document.createElement('div'); w.className = 'msg-u';
+  if (files.length) {
+    const im = document.createElement('div'); im.className = 'imgs';
+    files.forEach(f => { const i = document.createElement('img'); i.alt = 'Attached image'; i.src = URL.createObjectURL(f); im.append(i); });
+    w.append(im);
+  }
+  if (text) { const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text; w.append(b); }
+  msgsEl.append(w); scrollMsgs();
+}
+function addClaude() {
+  const w = document.createElement('div'); w.className = 'msg-c';
+  w.innerHTML = '<p class="who">Claude</p><div class="body md"><p class="thinking">Thinking…</p></div>';
+  msgsEl.append(w); scrollMsgs();
+  return { el: w, body: w.querySelector('.body') };
+}
+function note(target, text, err) { const p = document.createElement('p'); p.className = 'note' + (err ? ' err' : ''); p.textContent = text; target.append(p); scrollMsgs(); }
+
+const RULES = `You are Claude, a friendly and knowledgeable tutor built into a flashcard deck titled "${TITLE}". The student chats with you in a side panel while they study the cards.
+
+Help the way a great tutor would in a normal conversation: answer what they ask, explain concepts clearly, give memory tricks and examples, connect cards to each other, and quiz them or write new cards when asked. Keep replies concise (a few short paragraphs at most) unless they ask for more depth.
+
+Flashcards only work if the student tries to recall the answer before seeing it. So while the current card is showing its front (the answer is still hidden), do not state or paraphrase the answer: give hints, ask a guiding question, or narrow it down instead. If the student clearly asks you to just tell them the answer, then tell them. Once the card is flipped, explain freely.
+
+Formatting: Markdown with short paragraphs, **bold** for key terms, bullet or numbered lists, \`inline code\` and fenced code blocks. Write math in LaTeX: $...$ inline and $$...$$ on its own line for display. Do not use HTML or tables. Write a literal dollar sign as \\$.
+
+Each of the student's messages comes with the current state of the deck, so you always know which card they are on and whether it is flipped. When they say "this card" or "this one", they mean that card.`;
+const GRADE_TXT = { known: 'Knew it', almost: 'Almost', missed: 'Missed it', none: 'not graded yet' };
+function cardBlock(i) {
+  const c = CS[i];
+  const lines = [`Card ${c.n} of ${CS.length} (section: ${SECS[c.si].title})`, 'Front: ' + c.front, 'Back (answer): ' + c.back];
+  if (c.explanation) lines.push('Explanation on the back: ' + c.explanation);
+  lines.push(S.flipped ? 'Card status: flipped, the student can see the answer.' : 'Card status: showing the front only. The answer is hidden from the student, so do not reveal it unless they explicitly ask for it.');
+  lines.push('Previous grade for this card: ' + GRADE_TXT[grade(i)] + '.');
+  return lines.join('\n');
+}
+function overview() {
+  const t = tally(ALL);
+  const list = ALL.map(i => `C${CS[i].n} [${SECS[CS[i].si].title}] ${topic(CS[i])}: ${GRADE_TXT[grade(i)]}${S.flags.has(i) ? ' (flagged for review)' : ''}`);
+  return `Deck progress: ${t.known} knew it, ${t.almost} almost, ${t.missed} missed, ${t.none} not studied, out of ${CS.length}.\n` + list.join('\n');
+}
+function buildInput() {
+  let hist = turns.slice(-16);
+  while (hist.length && hist[0].role !== 'user') hist = hist.slice(1);
+  const lastU = hist.length - 1;
+  const msgs = hist.map((t, k) => {
+    if (t.role === 'assistant') return { role: 'assistant', content: t.content };
+    const imgNote = t.imgs ? `\n(The student attached ${t.imgs} image${t.imgs > 1 ? 's' : ''} with this message.)` : '';
+    if (k !== lastU) return { role: 'user', content: (t.c != null ? `(Asked while on card ${CS[t.c].n}) ` : '(Asked on the results screen) ') + t.content + imgNote };
+    const i = curIdx();
+    const state = i == null ? 'The student is on the results screen.' : 'The student is on this card:\n' + cardBlock(i);
+    return { role: 'user', content: `[Current deck state]\n${state}\n\n${overview()}\n\n[Student's message]\n${t.content}${imgNote}` };
+  });
+  return [{ role: 'user', content: RULES }, ...msgs];
+}
+const ERR = {
+  rate_limited: e => e.reason === 'usage_limit' ? 'You’ve reached your Claude usage limit. Try again later.' : 'Too many messages at once. Wait a moment, then send again.',
+  session_expired: () => 'Your Claude session expired. Sign in again, then resend.',
+  image_rejected: () => 'That image couldn’t be used. Try a JPG or PNG under 20 MB.',
+  images_unavailable: () => 'Images can’t be sent here. Resend without the image.',
+  refused: () => 'Claude couldn’t help with that one. Try rephrasing.',
+  empty_completion: () => 'Claude didn’t return an answer. Try rephrasing or asking for less.',
+  prompt_too_large: () => 'That’s too much for one message. Try something shorter.'
+};
+const DEAD = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+async function send() {
+  const text = ta.value.trim();
+  if (busy || chatDead || (!text && !pending.length)) return;
+  const sample = await chatReady;
+  if (!sample) return;
+  const files = pending.slice();
+  pending = []; renderThumbs();
+  ta.value = ''; autosize();
+  turns.push({ role: 'user', content: text || 'Please look at the attached image.', c: curIdx(), imgs: files.length });
+  addUser(text, files);
+  const out = addClaude();
+  busy = true; ctl = new AbortController(); setSend('stop');
+  const opts = { cache: false, signal: ctl.signal, onText: ({ text: t }) => { out.body.innerHTML = md(t); scrollMsgs(); } };
+  if (files.length) opts.images = files;
+  try {
+    const res = await sample(buildInput(), opts);
+    out.body.innerHTML = md(res.text); math(out.body);
+    turns.push({ role: 'assistant', content: res.text });
+    if (res.truncated) note(out.el, 'This answer was cut short. Ask for a shorter or more focused answer.');
+  } catch (e) {
+    const code = e && e.code;
+    if (e && e.text && code !== 'refused') { out.body.innerHTML = md(e.text); math(out.body); turns.push({ role: 'assistant', content: e.text }); }
+    else if (code === 'cancelled') out.el.remove();
+    else out.body.innerHTML = '';
+    if (code === 'cancelled') { if (e.text) note(out.el, 'Stopped.'); }
+    else if (DEAD.includes(code)) { chatDead = true; ta.disabled = true; addBtn.hidden = true; note(out.el, 'Claude chat isn’t available for this deck here.', true); }
+    else {
+      if (code === 'images_unavailable') { imgLimits = null; addBtn.hidden = true; }
+      note(out.el, (ERR[code] || (() => 'Something went wrong reaching Claude. Send your message again to retry.'))(e), true);
+    }
+    if (!out.body.textContent.trim() && code !== 'cancelled') out.body.remove();
+  } finally {
+    busy = false; ctl = null; setSend('send'); scrollMsgs();
+  }
+}
+
+/* ---------- start ---------- */
+addEventListener('resize', () => { applyChat(); });
+setSend('send');
+applyChat();
+renderAll(true);
+}
+</script>
+</body>
+</html>

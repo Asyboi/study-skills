@@ -20,6 +20,23 @@ Claude writes the questions as JSON and `scripts/build_quiz.py` fills them into 
 python3 skills/mcq-quiz/scripts/build_quiz.py skills/mcq-quiz/assets/example-quiz.json /tmp/example.html
 ```
 
+### flashcards
+
+Turns notes, a chapter or a topic into a flashcard deck, published as a Claude artifact with:
+
+- one card at a time: flip it, then grade yourself Missed it, Almost or Knew it
+- missed cards coming back later in the session
+- a sidebar of cards by section with status dots, and a "Flagged for review" list
+- a results screen with a score per section and a "review missed cards" button
+- an "Ask Claude" side chat that gives hints without spoiling the answer
+- light and dark mode
+
+It works like mcq-quiz: Claude writes cards as JSON and `scripts/build_deck.py` fills them into `assets/template.html`.
+
+```bash
+python3 skills/flashcards/scripts/build_deck.py skills/flashcards/assets/example-deck.json /tmp/deck.html
+```
+
 ## Installing
 
 This repo is a Claude Code plugin with its own marketplace. Install it once:

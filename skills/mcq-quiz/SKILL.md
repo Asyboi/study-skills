@@ -1,6 +1,6 @@
 ---
 name: mcq-quiz
-description: Build an interactive multiple-choice quiz page (HTML artifact) for studying, in a fixed, polished design with a question sidebar grouped by section, flag-for-review, instant feedback with explanations, light/dark mode, and a built-in "Ask Claude" side chat. Use this whenever the user wants multiple-choice questions to practice with, such as "make me a quiz on chapter 4", "quiz me on these notes", "give me practice MCQs for my exam", "turn this lecture into multiple choice questions", or "test me on X as an artifact", even if they don't say "HTML" or "artifact". Also use it when they want to redo, extend or fix a quiz made this way.
+description: Build an interactive multiple-choice quiz page (HTML artifact) for studying, in a fixed, polished design with a question sidebar grouped by section, flag-for-review, instant feedback with explanations, light/dark mode, and a built-in "Ask Claude" side chat. Use this whenever the user wants multiple-choice questions to practice with, such as "make me a quiz on chapter 4", "quiz me on these notes", "give me practice MCQs for my exam", "turn this lecture into multiple choice questions", or "test me on X as an artifact", even if they don't say "HTML" or "artifact". Also use it when they want to redo, extend or fix a quiz made this way. For flashcards or memorizing terms, use the flashcards skill instead.
 ---
 
 # Multiple-choice quiz
