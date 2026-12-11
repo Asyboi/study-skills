@@ -1,0 +1,11 @@
+{
+  "name": "study-skills",
+  "description": "Skills for reviewing and learning material: interactive multiple-choice quizzes and more.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aslan Wang"
+  },
+  "homepage": "https://github.com/Asyboi/study-skills",
+  "repository": "https://github.com/Asyboi/study-skills",
+  "keywords": ["study", "quiz", "learning", "skills"]
+}

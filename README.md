@@ -17,9 +17,29 @@ Turns notes, a chapter or a topic into an interactive multiple-choice practice q
 Claude writes the questions as JSON and `scripts/build_quiz.py` fills them into `assets/template.html`, so every quiz looks the same. To try it locally:
 
 ```bash
-python3 mcq-quiz/scripts/build_quiz.py mcq-quiz/assets/example-quiz.json /tmp/example.html
+python3 skills/mcq-quiz/scripts/build_quiz.py skills/mcq-quiz/assets/example-quiz.json /tmp/example.html
 ```
 
 ## Installing
 
-Copy a skill folder (such as `mcq-quiz/`) into `~/.claude/skills/`, or upload the packaged `.skill` file where you manage skills in Claude.
+This repo is a Claude Code plugin with its own marketplace. Install it once:
+
+```bash
+claude plugin marketplace add Asyboi/study-skills
+claude plugin install study-skills@study-skills
+```
+
+Skills then show up as `study-skills:<skill>`, for example `study-skills:mcq-quiz`. To get new skills or changes later:
+
+```bash
+claude plugin marketplace update study-skills
+claude plugin update study-skills@study-skills
+```
+
+For Chat in the Claude apps (which doesn't install Claude Code plugins), package a skill and upload the `.skill` file where you manage skills.
+
+## Adding a skill
+
+1. Add a folder under `skills/` with a `SKILL.md` (and any `scripts/`, `assets/` or `references/`).
+2. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, so installed copies see an update.
+3. Add it to the Skills list above.
