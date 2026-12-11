@@ -53,10 +53,18 @@ claude plugin marketplace update study-skills
 claude plugin update study-skills@study-skills
 ```
 
-For Chat in the Claude apps (which doesn't install Claude Code plugins), package a skill and upload the `.skill` file where you manage skills.
+### In Chat (claude.ai and the Claude apps)
+
+Chat doesn't install Claude Code plugins, so each skill is uploaded on its own. Download its `.skill` file from [`dist/`](dist/) and add it where you manage skills in Claude's settings:
+
+- [`dist/mcq-quiz.skill`](dist/mcq-quiz.skill)
+- [`dist/flashcards.skill`](dist/flashcards.skill)
+
+Uploaded skills don't update themselves, so download and upload a skill again after it changes.
 
 ## Adding a skill
 
 1. Add a folder under `skills/` with a `SKILL.md` (and any `scripts/`, `assets/` or `references/`).
 2. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, so installed copies see an update.
 3. Add it to the Skills list above.
+4. Run `python3 scripts/package_skills.py` to rebuild the `.skill` files in `dist/` for Chat, and commit them with the change.
